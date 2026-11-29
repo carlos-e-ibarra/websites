@@ -1,0 +1,37 @@
+# Progress log (append-only)
+- setup: run docs written; 17 photos → site/assets/photos/*.webp (≤1400px); logo cropped to site/assets/logo-{64,192,512}.png; glossier captures in run/bar-captures/.
+- 01 build r1: index/styles/script created; pink full-bleed hero with giant 'Marcy' h1, 2-3 real photos, DM/Text/Call/Email CTAs, quiet sticky nav with mobile menu, ink booking band (#book), stubs for packages/add-ons/gallery.
+- 01 build r1: check.js 1 PASS. Known nit: desktop Text/Call/Email pills wrap to 2 rows in right column.
+- 01 r1 critics: brief PASS · system FAIL (misread 0.5-scale px; disproved by measurement) → check.js +gap +contrast; system prompt tuned → PASS · craft PASS (blind, guessed correctly).
+- 01 orchestrator fix: desktop contact pills one row (wordmark min(22vw,300px), copy min-width 300px). check.js PASS.
+- 01 confirm round: brief PASS · system PASS · craft PASS (blind, guessed correctly) → ISSUE 01 WON. Critic notes left for later: nav hairline, duplicate DM CTA weight, photo row crop at mobile fold.
+- 02 build r1: #packages (3 photo cards: little-hunny, leopard-wild-one, dino-full-setup + starting-price note), #add-ons (9 items, 2-col list) and garland calculator (default 6 ft = $132, live output aria-live) built; backups in run/backups/*.02-r1.*.
+- 02 build r1: check.js 2 PASS; desktop/mobile renders reviewed, nothing broken.
+- 02 r1 brief critic FAIL: main point (add-ons 'starting') rejected as misreading brief; valid item fixed by orchestrator: garland row + '(based on colors)'.
+- 02 build r2: add-on prices nowrap (name wraps, price stays one line); rows 18px with muted dividers; garland row spans full width on desktop so columns end evenly; calc card full-width under it, note 16px ink.
+- 02 build r2: check.js 2 PASS; mobile/desktop renders reviewed.
+- 02 build r3: package cards now title then stacked 'Starting at' label + 32px pink display price; all prices (packages, add-ons 19px bold, garland total) use pink; calc is a 2-col grid on desktop (heading+note left, input+total right), larger 56px input on mobile.
+- 02 critics: brief r1 FAIL (misread) → r2 PASS · system r1 FAIL → r2 FAIL → r3 FAIL (3 consecutive). Each round the system critic raised NEW taste items; r3 calls 18px rows "~13px" (scale misread again). CHECKPOINT → asked user.
+- 02 checkpoint → user chose "one fix, then confirm". Orchestrator: package titles display 700/28px; garland row → heading of calc card (4+4 grid). Backups *.02-r4.*
+- 02 confirm round: brief PASS · system PASS · craft PASS (blind, guessed correctly) → ISSUE 02 WON. Rounds: 4 builds (3 builder + 1 orchestrator), 10 critic calls. Craft note: card type a bit loud vs reference.
+- 03 build r1: #gallery (17 lazy photos, 2-col/4-col 3:4 grid, accessible lightbox), #policies "Good to know" (deposit, delivery & pickup), 3-column footer with IG links, FB plain text, phone/email/area, JS year. Backups *.03-r1.*
+- 03 build r1: check.js 3 PASS; lightbox tested via Playwright (open, arrow, tab trap, Esc returns focus).
+- 03 orchestrator: first gallery tile spans 2x2 so 17 photos fill 20 cells (no orphan row).
+- 03 r1 critics: brief PASS · system FAIL (biggest gap = sticky-nav artifact, rejected; footer alignment valid). section-shots now un-sticks nav.
+- 03 build r2: footer desktop = 4-col content grid (brand spans 2, lists in cols 3-4, 44px logo/row aligned with first link row); mobile list rows uniform 44px flex rows, no gaps; #policies desktop bottom padding 160px. Backups *.03-r2.*
+- 03 build r2: check.js 3 PASS; 03f renders reviewed.
+- 03 orchestrator: footer © hairline aligned to content edge.
+- 03 r2 system FAIL: biggest gap (uneven gallery) disproven by measurement (4×266px cols); valid: policies col off grid → orchestrator put .pol on 4-col grid (652px matches footer/gallery).
+- 03 craft PASS (blind, correct guess); orchestrator: desktop feature tile img absolute so 2x2 snaps to rows (mobile keeps 3:4).
+- 03 confirm round: brief PASS · system PASS · craft PASS (blind, guessed correctly) → ISSUE 03 WON. 2 builder rounds + 5 orchestrator fixes, 8 critic calls. Craft note: gallery lacks typographic/colour counterpoint.
+- PAUSED before 04: another Claude session sent a "creations-by-marcy-design" skill (script fonts, review stars, cloud/lottie layout) asking to save + adopt it. Not saved; awaiting user decision.
+- logo swap (user request): nav + footer now use wordmark (assets/wordmark-96/160). Footer mark on blush tile. Round logo kept for favicon. check.js 3 PASS.
+- 04 build r1: price wording + 'Delivery & Pickup Fee Not Included' notice (under packages and add-ons, .note--fee); head meta/OG/Twitter/theme-color/apple-touch-icon + LocalBusiness JSON-LD; site/README.md written.
+- 04 build r1: check.js 4 PASS; 04p renders reviewed, no regressions. Backups *.04-r1.*
+- 04 r1 brief critic FAIL rejected: self-contradictory (capitalisation nit, garland wording it then agreed matched, calculator approved in 02, 'trust section' would require invented content). Re-run with head metadata dump.
+- 04 craft r1 FAIL voided: blind capture bug (smooth-scroll mid-animation showed packages, not first screen). blind-set.sh fixed.
+- 04 confirm round: brief PASS · system PASS · craft PASS (blind, guessed correctly) → ISSUE 04 WON. Post-round copy fixes: og:image:alt made literal; README covers all 3 image URLs. check.js 4 PASS.
+- ALL ISSUES DONE. Phase 6: human QA.
+- 05 build r1: hero = full-bleed band-pink block, h1 wraps wordmark-480 (srcset 320/480), tagline/area, rose primary DM + quiet outline Text/Call/Email, photos below; palette tokens swapped (ink #1C0F16, rose, soft, band, muted), book band + footer now light.
+- 05 build r1: check.js 4 PASS; mobile/desktop fold + full renders reviewed, nothing clipped. Backups *.05-r1.
+- 05 r1: brief PASS · system PASS · craft PASS (blind, correct guess) → ISSUE 05 WON. Orchestrator: nav CTA rose (btn--accent), hero 'Balloon decor' eyebrow removed.
