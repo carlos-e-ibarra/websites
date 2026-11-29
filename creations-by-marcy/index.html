@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Creations By Marcy | Balloon Backdrops &amp; Event Decor in San Diego</title>
 <meta name="description" content="Balloon backdrops for all your event needs. Balloon arches, garlands, custom backdrops and lettering for birthdays, baby showers, graduations and school events in San Diego, Oceanside &amp; Vista.">
-<meta name="theme-color" content="#FDE4EF">
+<meta name="theme-color" content="#FFFBF7">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Creations By Marcy">
 <meta property="og:title" content="Creations By Marcy | Balloon Backdrops &amp; Event Decor in San Diego">
@@ -39,7 +39,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -48,7 +49,7 @@
 <header class="nav" id="top">
   <div class="nav__bar wrap">
     <a class="brand" href="#top" aria-label="Creations By Marcy, home">
-      <img src="assets/wordmark-96.webp" width="125" height="48" alt="Creations By Marcy">
+      <img src="assets/wordmark-320.webp" srcset="assets/wordmark-160.webp 208w, assets/wordmark-320.webp 833w, assets/wordmark-480.webp 1250w" sizes="(min-width:900px) 180px, 140px" width="833" height="320" alt="Creations By Marcy" fetchpriority="high">
     </a>
     <nav class="nav__links" id="site-nav" aria-label="Main">
       <a href="#packages">Packages</a>
@@ -63,45 +64,53 @@
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero__top">
-      <h1 id="hero-title" class="hero__title">
-        <img class="hero__logo" src="assets/wordmark-480.webp" srcset="assets/wordmark-320.webp 833w, assets/wordmark-480.webp 1249w" sizes="(min-width:900px) 860px, 92vw" width="1249" height="480" alt="Creations By Marcy" fetchpriority="high">
-      </h1>
+    <div class="balloons" aria-hidden="true"><i class="bl bl--a"></i><i class="bl bl--b"></i><i class="bl bl--c"></i></div>
+    <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="hero__tag">Balloon backdrops for all your event needs</p>
-        <p class="hero__area">Serving San Diego, Oceanside &amp; Vista</p>
+        <p class="eyebrow">San Diego &middot; Oceanside &middot; Vista</p>
+        <h1 id="hero-title" class="hero__title">Balloon backdrops for all your <em>event</em> needs</h1>
+        <p class="hero__sub">Balloon arches, garlands, custom backdrops and lettering.</p>
         <div class="hero__ctas">
           <a class="btn btn--accent" href="https://ig.me/m/creationsbymarcy">DM to book</a>
           <ul class="hero__alt" aria-label="Other ways to reach Marcy">
-            <li><a class="btn btn--line" href="sms:+16194509397">Text</a></li>
-            <li><a class="btn btn--line" href="tel:+16194509397">Call</a></li>
-            <li><a class="btn btn--line" href="mailto:Creatormarcy@gmail.com">Email</a></li>
+            <li><a class="tlink" href="sms:+16194509397">Text</a></li>
+            <li><a class="tlink" href="tel:+16194509397">Call</a></li>
+            <li><a class="tlink" href="mailto:Creatormarcy@gmail.com">Email</a></li>
           </ul>
         </div>
       </div>
-    </div>
-    <div class="wrap hero__photos">
-      <img src="assets/photos/leopard-wild-one.webp" width="1050" height="1400" alt="Pink, black and leopard-print balloon arch around an Autumn is a Wild One backdrop" fetchpriority="high">
-      <img src="assets/photos/dino-hatching-soon.webp" width="1050" height="1400" alt="Blue, sage and cream balloon garland beside a dinosaur Hatching Soon baby shower backdrop">
-      <img class="hide-sm" src="assets/photos/cielita-linda.webp" width="1050" height="1400" alt="Tan and white balloon garland with a Mexican-themed arch backdrop at an outdoor party">
+      <div class="arch hero__arch">
+        <picture><source type="image/avif" srcset="assets/photos/leopard-wild-one-1200.avif 900w, assets/photos/leopard-wild-one-2000.avif 1500w, assets/photos/leopard-wild-one-2600.avif 1950w" sizes="(min-width:900px) 460px, 90vw"><img src="assets/photos/leopard-wild-one.webp" width="1050" height="1400" alt="Pink, black and leopard-print balloon arch around an Autumn is a Wild One backdrop" fetchpriority="high"></picture>
+      </div>
     </div>
   </section>
 
+  <div class="ticker" aria-label="Events we decorate">
+    <div class="ticker__track">
+      <ul class="ticker__list">
+        <li>Birthdays</li><li>Baby showers</li><li>Graduations</li><li>School events</li><li>Proposals</li>
+      </ul>
+      <ul class="ticker__list" aria-hidden="true">
+        <li>Birthdays</li><li>Baby showers</li><li>Graduations</li><li>School events</li><li>Proposals</li>
+      </ul>
+    </div>
+  </div>
+
   <section class="section" id="packages" aria-labelledby="packages-h">
     <div class="wrap">
-      <p class="eyebrow">Backdrops</p>
-      <h2 id="packages-h">Packages</h2>
+      <p data-reveal class="eyebrow">Panel backdrops</p>
+      <h2 data-reveal id="packages-h">Backdrop <em>packages</em></h2>
       <div class="pkgs">
-        <article class="pkg">
-          <img src="assets/photos/little-hunny.webp" alt="One panel balloon backdrop with a honey bee theme" width="900" height="1200" loading="lazy">
+        <article class="pkg" data-reveal>
+          <div class="arch"><picture><source type="image/avif" srcset="assets/photos/little-hunny-1200.avif 900w, assets/photos/little-hunny-2000.avif 1500w" sizes="(min-width:900px) 32vw, 90vw"><img src="assets/photos/little-hunny.webp" alt="One panel balloon backdrop with a honey bee theme" width="900" height="1200" loading="lazy"></picture></div>
           <div class="pkg__body"><h3>1 Panel Backdrop</h3><p class="pkg__price"><span>Starting at</span> $350 &amp; up</p></div>
         </article>
-        <article class="pkg">
-          <img src="assets/photos/leopard-wild-one.webp" alt="Two panel balloon backdrop with a leopard wild one theme" width="900" height="1200" loading="lazy">
+        <article class="pkg" data-reveal>
+          <div class="arch"><picture><source type="image/avif" srcset="assets/photos/leopard-wild-one-1200.avif 900w, assets/photos/leopard-wild-one-2000.avif 1500w, assets/photos/leopard-wild-one-2600.avif 1950w" sizes="(min-width:900px) 32vw, 90vw"><img src="assets/photos/leopard-wild-one.webp" alt="Two panel balloon backdrop with a leopard wild one theme" width="900" height="1200" loading="lazy"></picture></div>
           <div class="pkg__body"><h3>2 Panel Backdrop</h3><p class="pkg__price"><span>Starting at</span> $500 &amp; up</p></div>
         </article>
-        <article class="pkg">
-          <img src="assets/photos/dino-full-setup.webp" alt="Three panel balloon backdrop with a dinosaur theme and full setup" width="1400" height="1050" loading="lazy">
+        <article class="pkg" data-reveal>
+          <div class="arch"><picture><source type="image/avif" srcset="assets/photos/dino-full-setup-1200.avif 1200w, assets/photos/dino-full-setup-2000.avif 2000w" sizes="(min-width:900px) 32vw, 90vw"><img src="assets/photos/dino-full-setup.webp" alt="Three panel balloon backdrop with a dinosaur theme and full setup" width="1400" height="1050" loading="lazy"></picture></div>
           <div class="pkg__body"><h3>3 Panel Backdrop</h3><p class="pkg__price"><span>Starting at</span> $625 &amp; up</p></div>
         </article>
       </div>
@@ -112,9 +121,9 @@
 
   <section class="section section--tint" id="add-ons" aria-labelledby="addons-h">
     <div class="wrap">
-      <p class="eyebrow">Extras</p>
-      <h2 id="addons-h">Add-ons</h2>
-      <ul class="addons">
+      <p data-reveal class="eyebrow">Finishing touches</p>
+      <h2 data-reveal id="addons-h">Add-ons &amp; <em>extras</em></h2>
+      <ul class="addons" data-reveal>
         <li><span class="addons__name">Marquee Numbers</span><span class="addons__price">$55 each</span></li>
         <li><span class="addons__name">Character Cutouts</span><span class="addons__price">Rental, size varies</span></li>
         <li><span class="addons__name">Chair w/ Rug <small>(rug optional)</small></span><span class="addons__price">$45</span></li>
@@ -139,35 +148,41 @@
 
   <section class="section" id="gallery" aria-labelledby="gallery-h">
     <div class="wrap">
-      <p class="eyebrow">Recent work</p>
-      <h2 id="gallery-h">Gallery</h2>
+      <p data-reveal class="eyebrow">Recent work</p>
+      <h2 data-reveal id="gallery-h">Our <em>gallery</em></h2>
+      <div class="car" data-reveal role="group" aria-roledescription="carousel" aria-label="Gallery of recent balloon work">
       <ul class="gal">
-        <li><button type="button" class="gal__btn" data-full="assets/photos/leopard-wild-one.webp" data-alt="Pink, black and leopard-print balloon garland around a round 'Wild One' backdrop"><img src="assets/photos/leopard-wild-one.webp" width="1050" height="1400" loading="lazy" alt="Pink, black and leopard-print balloon garland around a round 'Wild One' backdrop"><span class="sr-only">View larger</span></button></li>
-        <li><button type="button" class="gal__btn" data-full="assets/photos/dino-hatching-soon.webp" data-alt="Sage, blue and cream balloon arch on a tall arched backdrop with a cartoon dinosaur cutout"><img src="assets/photos/dino-hatching-soon.webp" width="1050" height="1400" loading="lazy" alt="Sage, blue and cream balloon arch on a tall arched backdrop with a cartoon dinosaur cutout"><span class="sr-only">View larger</span></button></li>
-        <li><button type="button" class="gal__btn" data-full="assets/photos/cielita-linda.webp" data-alt="Cream and tan balloon garland on an arched papel picado backdrop outdoors"><img src="assets/photos/cielita-linda.webp" width="1050" height="1400" loading="lazy" alt="Cream and tan balloon garland on an arched papel picado backdrop outdoors"><span class="sr-only">View larger</span></button></li>
-        <li><button type="button" class="gal__btn" data-full="assets/photos/baby-is-brewing.webp" data-alt="Plum, mauve and black balloon garland around a crescent moon backdrop for a baby shower"><img src="assets/photos/baby-is-brewing.webp" width="1050" height="1400" loading="lazy" alt="Plum, mauve and black balloon garland around a crescent moon backdrop for a baby shower"><span class="sr-only">View larger</span></button></li>
-        <li><button type="button" class="gal__btn" data-full="assets/photos/strawberry-berry-sweet.webp" data-alt="Strawberry balloons, a pink gingham sign and a marquee number one for a first birthday"><img src="assets/photos/strawberry-berry-sweet.webp" width="756" height="1008" loading="lazy" alt="Strawberry balloons, a pink gingham sign and a marquee number one for a first birthday"><span class="sr-only">View larger</span></button></li>
-        <li><button type="button" class="gal__btn" data-full="assets/photos/little-hunny.webp" data-alt="Honey-bee themed balloon garland on an arched backdrop with a rattan chair and cartoon bear cutout"><img src="assets/photos/little-hunny.webp" width="1050" height="1400" loading="lazy" alt="Honey-bee themed balloon garland on an arched backdrop with a rattan chair and cartoon bear cutout"><span class="sr-only">View larger</span></button></li>
-        <li><button type="button" class="gal__btn" data-full="assets/photos/dino-full-setup.webp" data-alt="Full dinosaur baby shower setup with balloon garlands, arched panels and cartoon dinosaur cutouts"><img src="assets/photos/dino-full-setup.webp" width="1400" height="1050" loading="lazy" alt="Full dinosaur baby shower setup with balloon garlands, arched panels and cartoon dinosaur cutouts"><span class="sr-only">View larger</span></button></li>
-        <li><button type="button" class="gal__btn" data-full="assets/photos/wonderboy-backdrop.webp" data-alt="Blue, white and gold balloon garland on a cloud-themed arched backdrop with a winged baby cutout"><img src="assets/photos/wonderboy-backdrop.webp" width="1050" height="1400" loading="lazy" alt="Blue, white and gold balloon garland on a cloud-themed arched backdrop with a winged baby cutout"><span class="sr-only">View larger</span></button></li>
-        <li><button type="button" class="gal__btn" data-full="assets/photos/tropical-80.webp" data-alt="Large purple number balloons with a flamingo and tropical flower balloons on a stage"><img src="assets/photos/tropical-80.webp" width="1050" height="1400" loading="lazy" alt="Large purple number balloons with a flamingo and tropical flower balloons on a stage"><span class="sr-only">View larger</span></button></li>
-        <li><button type="button" class="gal__btn" data-full="assets/photos/strawberry-setup.webp" data-alt="Strawberry balloon garland and shelf display with a marquee number one in a community hall"><img src="assets/photos/strawberry-setup.webp" width="1050" height="1400" loading="lazy" alt="Strawberry balloon garland and shelf display with a marquee number one in a community hall"><span class="sr-only">View larger</span></button></li>
-        <li><button type="button" class="gal__btn" data-full="assets/photos/greek-hero-garland.webp" data-alt="Blue, white and gold balloon garland with a cartoon hero cutout on a stone column"><img src="assets/photos/greek-hero-garland.webp" width="1050" height="1400" loading="lazy" alt="Blue, white and gold balloon garland with a cartoon hero cutout on a stone column"><span class="sr-only">View larger</span></button></li>
-        <li><button type="button" class="gal__btn" data-full="assets/photos/greek-hero-centerpiece.webp" data-alt="Blue and gold balloon arch with a cloud centerpiece and rattan chair on a gold-draped table"><img src="assets/photos/greek-hero-centerpiece.webp" width="1050" height="1400" loading="lazy" alt="Blue and gold balloon arch with a cloud centerpiece and rattan chair on a gold-draped table"><span class="sr-only">View larger</span></button></li>
-        <li><button type="button" class="gal__btn" data-full="assets/photos/baby-ethan.webp" data-alt="Blue, tan and cream balloon garland on an arched backdrop with cartoon cowboy cutouts in a wood-floor hall"><img src="assets/photos/baby-ethan.webp" width="1050" height="1400" loading="lazy" alt="Blue, tan and cream balloon garland on an arched backdrop with cartoon cowboy cutouts in a wood-floor hall"><span class="sr-only">View larger</span></button></li>
-        <li><button type="button" class="gal__btn" data-full="assets/photos/dino-centerpiece.webp" data-alt="Sage and blue balloon column with a cartoon dinosaur hatching from an egg as a table centerpiece"><img src="assets/photos/dino-centerpiece.webp" width="1050" height="1400" loading="lazy" alt="Sage and blue balloon column with a cartoon dinosaur hatching from an egg as a table centerpiece"><span class="sr-only">View larger</span></button></li>
-        <li><button type="button" class="gal__btn" data-full="assets/photos/cielita-linda-wide.webp" data-alt="Wide view of a cream and tan balloon arch on a papel picado backdrop with set party tables"><img src="assets/photos/cielita-linda-wide.webp" width="1050" height="1400" loading="lazy" alt="Wide view of a cream and tan balloon arch on a papel picado backdrop with set party tables"><span class="sr-only">View larger</span></button></li>
-        <li><button type="button" class="gal__btn" data-full="assets/photos/merry-grinchmas.webp" data-alt="Red, green and white balloon garland with candy decor and a cartoon green character cutout"><img src="assets/photos/merry-grinchmas.webp" width="1050" height="1400" loading="lazy" alt="Red, green and white balloon garland with candy decor and a cartoon green character cutout"><span class="sr-only">View larger</span></button></li>
-        <li><button type="button" class="gal__btn" data-full="assets/photos/beach-proposal.webp" data-alt="Red rose petal aisle and round floral arch on the beach at sunset"><img src="assets/photos/beach-proposal.webp" width="1050" height="1400" loading="lazy" alt="Red rose petal aisle and round floral arch on the beach at sunset"><span class="sr-only">View larger</span></button></li>
+        <li><button type="button" class="gal__btn" data-full="assets/photos/leopard-wild-one-2000.avif" data-alt="Pink, black and leopard-print balloon garland around a round 'Wild One' backdrop"><picture><source type="image/avif" srcset="assets/photos/leopard-wild-one-1200.avif 900w, assets/photos/leopard-wild-one-2000.avif 1500w, assets/photos/leopard-wild-one-2600.avif 1950w" sizes="(min-width:900px) 36vw, 78vw"><img src="assets/photos/leopard-wild-one.webp" width="1050" height="1400" loading="lazy" alt="Pink, black and leopard-print balloon garland around a round 'Wild One' backdrop"></picture><span class="sr-only">View larger</span></button></li>
+        <li><button type="button" class="gal__btn" data-full="assets/photos/dino-hatching-soon-2000.avif" data-alt="Sage, blue and cream balloon arch on a tall arched backdrop with a cartoon dinosaur cutout"><picture><source type="image/avif" srcset="assets/photos/dino-hatching-soon-1200.avif 900w, assets/photos/dino-hatching-soon-2000.avif 1500w" sizes="(min-width:900px) 36vw, 78vw"><img src="assets/photos/dino-hatching-soon.webp" width="1050" height="1400" loading="lazy" alt="Sage, blue and cream balloon arch on a tall arched backdrop with a cartoon dinosaur cutout"></picture><span class="sr-only">View larger</span></button></li>
+        <li><button type="button" class="gal__btn" data-full="assets/photos/cielita-linda-2000.avif" data-alt="Cream and tan balloon garland on an arched papel picado backdrop outdoors"><picture><source type="image/avif" srcset="assets/photos/cielita-linda-1200.avif 900w, assets/photos/cielita-linda-2000.avif 1500w" sizes="(min-width:900px) 36vw, 78vw"><img src="assets/photos/cielita-linda.webp" width="1050" height="1400" loading="lazy" alt="Cream and tan balloon garland on an arched papel picado backdrop outdoors"></picture><span class="sr-only">View larger</span></button></li>
+        <li><button type="button" class="gal__btn" data-full="assets/photos/baby-is-brewing-2000.avif" data-alt="Plum, mauve and black balloon garland around a crescent moon backdrop for a baby shower"><picture><source type="image/avif" srcset="assets/photos/baby-is-brewing-1200.avif 900w, assets/photos/baby-is-brewing-2000.avif 1500w" sizes="(min-width:900px) 36vw, 78vw"><img src="assets/photos/baby-is-brewing.webp" width="1050" height="1400" loading="lazy" alt="Plum, mauve and black balloon garland around a crescent moon backdrop for a baby shower"></picture><span class="sr-only">View larger</span></button></li>
+        <li><button type="button" class="gal__btn" data-full="assets/photos/strawberry-berry-sweet-1200.avif" data-alt="Strawberry balloons, a pink gingham sign and a marquee number one for a first birthday"><picture><source type="image/avif" srcset="assets/photos/strawberry-berry-sweet-600.avif 600w, assets/photos/strawberry-berry-sweet-1200.avif 756w" sizes="(min-width:900px) 36vw, 78vw"><img src="assets/photos/strawberry-berry-sweet.webp" width="756" height="1008" loading="lazy" alt="Strawberry balloons, a pink gingham sign and a marquee number one for a first birthday"></picture><span class="sr-only">View larger</span></button></li>
+        <li><button type="button" class="gal__btn" data-full="assets/photos/little-hunny-2000.avif" data-alt="Honey-bee themed balloon garland on an arched backdrop with a rattan chair and cartoon bear cutout"><picture><source type="image/avif" srcset="assets/photos/little-hunny-1200.avif 900w, assets/photos/little-hunny-2000.avif 1500w" sizes="(min-width:900px) 36vw, 78vw"><img src="assets/photos/little-hunny.webp" width="1050" height="1400" loading="lazy" alt="Honey-bee themed balloon garland on an arched backdrop with a rattan chair and cartoon bear cutout"></picture><span class="sr-only">View larger</span></button></li>
+        <li><button type="button" class="gal__btn" data-full="assets/photos/dino-full-setup-2000.avif" data-alt="Full dinosaur baby shower setup with balloon garlands, arched panels and cartoon dinosaur cutouts"><picture><source type="image/avif" srcset="assets/photos/dino-full-setup-1200.avif 1200w, assets/photos/dino-full-setup-2000.avif 2000w" sizes="(min-width:900px) 36vw, 78vw"><img src="assets/photos/dino-full-setup.webp" width="1400" height="1050" loading="lazy" alt="Full dinosaur baby shower setup with balloon garlands, arched panels and cartoon dinosaur cutouts"></picture><span class="sr-only">View larger</span></button></li>
+        <li><button type="button" class="gal__btn" data-full="assets/photos/wonderboy-backdrop-2000.avif" data-alt="Blue, white and gold balloon garland on a cloud-themed arched backdrop with a winged baby cutout"><picture><source type="image/avif" srcset="assets/photos/wonderboy-backdrop-1200.avif 900w, assets/photos/wonderboy-backdrop-2000.avif 1500w" sizes="(min-width:900px) 36vw, 78vw"><img src="assets/photos/wonderboy-backdrop.webp" width="1050" height="1400" loading="lazy" alt="Blue, white and gold balloon garland on a cloud-themed arched backdrop with a winged baby cutout"></picture><span class="sr-only">View larger</span></button></li>
+        <li><button type="button" class="gal__btn" data-full="assets/photos/tropical-80-2000.avif" data-alt="Large purple number balloons with a flamingo and tropical flower balloons on a stage"><picture><source type="image/avif" srcset="assets/photos/tropical-80-1200.avif 900w, assets/photos/tropical-80-2000.avif 1500w" sizes="(min-width:900px) 36vw, 78vw"><img src="assets/photos/tropical-80.webp" width="1050" height="1400" loading="lazy" alt="Large purple number balloons with a flamingo and tropical flower balloons on a stage"></picture><span class="sr-only">View larger</span></button></li>
+        <li><button type="button" class="gal__btn" data-full="assets/photos/strawberry-setup-2000.avif" data-alt="Strawberry balloon garland and shelf display with a marquee number one in a community hall"><picture><source type="image/avif" srcset="assets/photos/strawberry-setup-1200.avif 900w, assets/photos/strawberry-setup-2000.avif 1500w" sizes="(min-width:900px) 36vw, 78vw"><img src="assets/photos/strawberry-setup.webp" width="1050" height="1400" loading="lazy" alt="Strawberry balloon garland and shelf display with a marquee number one in a community hall"></picture><span class="sr-only">View larger</span></button></li>
+        <li><button type="button" class="gal__btn" data-full="assets/photos/greek-hero-garland-2000.avif" data-alt="Blue, white and gold balloon garland with a cartoon hero cutout on a stone column"><picture><source type="image/avif" srcset="assets/photos/greek-hero-garland-1200.avif 900w, assets/photos/greek-hero-garland-2000.avif 1500w" sizes="(min-width:900px) 36vw, 78vw"><img src="assets/photos/greek-hero-garland.webp" width="1050" height="1400" loading="lazy" alt="Blue, white and gold balloon garland with a cartoon hero cutout on a stone column"></picture><span class="sr-only">View larger</span></button></li>
+        <li><button type="button" class="gal__btn" data-full="assets/photos/greek-hero-centerpiece-2000.avif" data-alt="Blue and gold balloon arch with a cloud centerpiece and rattan chair on a gold-draped table"><picture><source type="image/avif" srcset="assets/photos/greek-hero-centerpiece-1200.avif 900w, assets/photos/greek-hero-centerpiece-2000.avif 1500w" sizes="(min-width:900px) 36vw, 78vw"><img src="assets/photos/greek-hero-centerpiece.webp" width="1050" height="1400" loading="lazy" alt="Blue and gold balloon arch with a cloud centerpiece and rattan chair on a gold-draped table"></picture><span class="sr-only">View larger</span></button></li>
+        <li><button type="button" class="gal__btn" data-full="assets/photos/baby-ethan-2000.avif" data-alt="Blue, tan and cream balloon garland on an arched backdrop with cartoon cowboy cutouts in a wood-floor hall"><picture><source type="image/avif" srcset="assets/photos/baby-ethan-1200.avif 900w, assets/photos/baby-ethan-2000.avif 1500w" sizes="(min-width:900px) 36vw, 78vw"><img src="assets/photos/baby-ethan.webp" width="1050" height="1400" loading="lazy" alt="Blue, tan and cream balloon garland on an arched backdrop with cartoon cowboy cutouts in a wood-floor hall"></picture><span class="sr-only">View larger</span></button></li>
+        <li><button type="button" class="gal__btn" data-full="assets/photos/dino-centerpiece-2000.avif" data-alt="Sage and blue balloon column with a cartoon dinosaur hatching from an egg as a table centerpiece"><picture><source type="image/avif" srcset="assets/photos/dino-centerpiece-1200.avif 900w, assets/photos/dino-centerpiece-2000.avif 1500w" sizes="(min-width:900px) 36vw, 78vw"><img src="assets/photos/dino-centerpiece.webp" width="1050" height="1400" loading="lazy" alt="Sage and blue balloon column with a cartoon dinosaur hatching from an egg as a table centerpiece"></picture><span class="sr-only">View larger</span></button></li>
+        <li><button type="button" class="gal__btn" data-full="assets/photos/cielita-linda-wide-2000.avif" data-alt="Wide view of a cream and tan balloon arch on a papel picado backdrop with set party tables"><picture><source type="image/avif" srcset="assets/photos/cielita-linda-wide-1200.avif 900w, assets/photos/cielita-linda-wide-2000.avif 1500w" sizes="(min-width:900px) 36vw, 78vw"><img src="assets/photos/cielita-linda-wide.webp" width="1050" height="1400" loading="lazy" alt="Wide view of a cream and tan balloon arch on a papel picado backdrop with set party tables"></picture><span class="sr-only">View larger</span></button></li>
+        <li><button type="button" class="gal__btn" data-full="assets/photos/merry-grinchmas-2000.avif" data-alt="Red, green and white balloon garland with candy decor and a cartoon green character cutout"><picture><source type="image/avif" srcset="assets/photos/merry-grinchmas-1200.avif 900w, assets/photos/merry-grinchmas-2000.avif 1500w" sizes="(min-width:900px) 36vw, 78vw"><img src="assets/photos/merry-grinchmas.webp" width="1050" height="1400" loading="lazy" alt="Red, green and white balloon garland with candy decor and a cartoon green character cutout"></picture><span class="sr-only">View larger</span></button></li>
+        <li><button type="button" class="gal__btn" data-full="assets/photos/beach-proposal-2000.avif" data-alt="Red rose petal aisle and round floral arch on the beach at sunset"><picture><source type="image/avif" srcset="assets/photos/beach-proposal-1200.avif 900w, assets/photos/beach-proposal-2000.avif 1500w" sizes="(min-width:900px) 36vw, 78vw"><img src="assets/photos/beach-proposal.webp" width="1050" height="1400" loading="lazy" alt="Red rose petal aisle and round floral arch on the beach at sunset"></picture><span class="sr-only">View larger</span></button></li>
       </ul>
+      <div class="car__ctrl">
+        <button type="button" class="car__btn car__prev" aria-label="Previous photos"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="car__btn car__next" aria-label="Next photos"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      </div>
     </div>
   </section>
 
   <section class="section section--tint policies" id="policies" aria-labelledby="policies-h">
     <div class="wrap">
-      <p class="eyebrow">Policies</p>
-      <h2 id="policies-h">Good to know</h2>
-      <ul class="pol">
+      <p data-reveal class="eyebrow">Policies</p>
+      <h2 data-reveal id="policies-h">Good to <em>know</em></h2>
+      <ul class="pol" data-reveal>
         <li><h3>Deposit</h3><p>A non-refundable deposit is required to book your date.</p></li>
         <li><h3>Delivery &amp; pickup</h3><p>Delivery and pickup are extra, based on your event location.</p></li>
       </ul>
@@ -176,14 +191,14 @@
 
   <section class="book" id="book" aria-labelledby="book-h">
     <div class="wrap book__inner">
-      <p class="eyebrow eyebrow--light">Book</p>
-      <h2 id="book-h" class="book__title">Send your event date, location and theme.</h2>
-      <div class="book__ctas">
+      <p data-reveal class="eyebrow">Book</p>
+      <h2 data-reveal id="book-h" class="book__title">Send your event date, location and <em>theme</em>.</h2>
+      <div class="book__ctas" data-reveal>
         <a class="btn btn--accent" href="https://ig.me/m/creationsbymarcy">DM to book</a>
-        <ul class="hero__alt" aria-label="Other ways to reach Marcy">
-          <li><a class="btn btn--line" href="sms:+16194509397">Text</a></li>
-          <li><a class="btn btn--line" href="tel:+16194509397">Call</a></li>
-          <li><a class="btn btn--line" href="mailto:Creatormarcy@gmail.com">Email</a></li>
+        <ul class="book__alt" aria-label="Other ways to reach Marcy">
+          <li><a class="tlink" href="sms:+16194509397">Text</a></li>
+          <li><a class="tlink" href="tel:+16194509397">Call</a></li>
+          <li><a class="tlink" href="mailto:Creatormarcy@gmail.com">Email</a></li>
         </ul>
       </div>
     </div>
@@ -194,7 +209,7 @@
   <div class="wrap foot__inner">
     <div class="foot__brand">
       <span class="foot__mark"><img src="assets/wordmark-160.webp" width="208" height="80" alt="Creations By Marcy" loading="lazy"></span>
-      <p><span>Balloon backdrops for all your event needs</span></p>
+      <p class="foot__tag">Balloon backdrops for all your event needs</p>
     </div>
     <ul class="foot__list">
       <li><a href="https://instagram.com/creationsbymarcy">@creationsbymarcy</a></li>

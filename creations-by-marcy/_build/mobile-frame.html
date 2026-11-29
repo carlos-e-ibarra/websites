@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Headless Edge clamps windows to ~500px wide, so a 390px render lays out at 500 and crops.
+     Render this page instead: it lays the site out in a true-width iframe.
+     Params: u=page (default ./), w=width (390), h=height (844), end=1 scrolls to the bottom (footer shot).
+     Usage: copy next to the site, render http://localhost:PORT/<path>/mobile-frame.html?h=844&u=/ -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff}iframe{display:block;border:0}</style></head>
+<body><iframe id="f"></iframe><script>
+var q=new URLSearchParams(location.search), f=document.getElementById('f');
+f.style.width=(q.get('w')||'390')+'px'; f.style.height=(q.get('h')||'844')+'px';
+f.onload=function(){ var d=f.contentDocument, w=f.contentWindow; d.documentElement.style.scrollBehavior='auto';
+  if(q.get('end')) w.scrollTo(0, d.documentElement.scrollHeight);
+  if(q.get('sel')){ var e=d.querySelector(q.get('sel')); if(e) w.scrollTo(0, e.getBoundingClientRect().top + w.scrollY); } };
+f.src=q.get('u')||'./';
+</script></body></html>

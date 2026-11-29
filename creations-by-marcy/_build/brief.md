@@ -4,6 +4,15 @@
 **Audience.** Parents and party planners in San Diego, Oceanside and Vista, mostly on phones, comparing balloon decorators.
 **Page job, in order:** (1) see real work fast, (2) trust it's local and professional, (3) know starting prices, (4) DM her.
 
+## v2 premium redesign (2026-11-29): read this first
+Owner wants the site to "look like they paid premium to build it". Refs: Air & Glow (structure, type, space, arch) and Bliss Balloons (moving gallery). Blend approved; see `decisions.md`, `bar.md`, `checklist.md`.
+- Allowed: reorder and restyle any section. Keep every fact, price, qualifier, link and alt text below exactly.
+- Event-type ticker may name only: Birthdays · Baby showers · Graduations · School events · Proposals (beach-proposal photo is real work).
+- Photos: only her 17 real photos represent her work. AI (Higgsfield) only to upscale/extend her real photos or for abstract decoration; never fake setups. If a slot needs a shot she lacks, leave `[TODO: photo of …]` and report it; the owner can supply more.
+- Out of scope: new sections with invented content (testimonials, reviews, stats like "100%", years, counts), shop/cart, intro/opener screens, a second page.
+- Not a defect (v2): photo crops inside the arch shape cutting balloon edges; the ticker moving mid-capture.
+
+
 ## Facts: use verbatim, invent nothing
 - Name: **Creations By Marcy**. Tagline: "Balloon backdrops for all your event needs".
 - Services: balloon arches, garlands, custom backdrops, lettering. Events: birthdays, baby showers, graduations, school events.

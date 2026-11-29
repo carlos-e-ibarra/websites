@@ -1,11 +1,11 @@
-# Bar: glossier.com mechanisms (checkable by eye)
+# Bar v2: premium boutique (checkable by eye)
 
-Captures: `run/bar-captures/glossier-*.png`
+Sources: library blocks `airandglow-home` (A&G) and `blissballoonsdesign-home` (Bliss), in the pocock-loop skill's `library/blocks/`. v1 (glossier) is in git history.
 
-1. **Oversized brand mark as graphic.** (For this site: the large script wordmark logo plays this role.) Originally: **Oversized type as graphic.** At least one headline or wordmark runs huge (≥15% of viewport width per word, edge to edge or nearly), and it carries the hero on its own as a visual.
-2. **One accent color, used full-bleed.** A single brand color (here: soft blush/pink) floods an entire band edge to edge. Everything else is white, near-white or ink. No gradients-everywhere and no rainbow.
-3. **Quiet chrome.** A thin nav bar with a small wordmark, small uppercase links and a hairline bottom border. Nothing decorative competes with the content.
-4. **Small uppercase eyebrows + plain sans headings.** Each section opens with a tiny all-caps label, then a medium-weight heading. The hierarchy comes from size and space, not color.
-5. **Flat, crisp controls.** Buttons are flat rectangles or pills with a 1px rule or a solid fill. No drop shadows, glows or bevels.
-6. **Grid rhythm with generous whitespace.** Cards sit on a strict grid with equal gutters and aligned baselines. Image tiles share an aspect ratio, and the text under the tiles stays short (name / one line / price).
-7. **Imagery dominates the cards.** In any product or work grid, the image takes ≥70% of the card's height.
+1. **Headline as luxury signal.** (A&G) The hero headline is a large serif (Playfair Display), at least ~4x body size on desktop (≥64px at 1280px, ≥38px at 390px), tight line-height (≤1.05), with exactly one *italic* accent word in rose. Section h2s are the same serif, ≥44px desktop / ≥30px mobile.
+2. **Tiny spaced caps eyebrow over every section heading.** (A&G) 11–13px, uppercase, letter-spacing ≥0.18em, in rose or muted. Hierarchy comes from the size jump (eyebrow ↔ headline), not from many sizes.
+3. **One signature arch.** (A&G, adapted: her backdrops are arches) Hero photo, package photos and at least one feature photo are cropped with a rounded-top arch (top radius ≥ half the width, bottom small or square). The arch is used on photos/cards only, nowhere else.
+4. **Doubled whitespace, few things per screen.** (A&G) Sections breathe: ~120–160px vertical padding desktop, ~64–80px mobile. A desktop screen shows one idea at a time; no cramped stacks or dense multi-column text.
+5. **Calm palette, one accent.** (both, brand wins) Backgrounds alternate ivory/blush/white with at most one deep ink band; rose is the only saturated colour and appears only on the CTA, italic accent words, prices and small details. No full-bleed hot pink blocks.
+6. **One pill CTA everywhere.** (A&G) "DM to book" is the only filled button (rose pill) and repeats in nav, hero and the closing section; every other action (Text, Call, Email, View gallery) is a quiet text link or outline. Never 3+ equal-weight buttons in a row.
+7. **Slow, soft motion.** (A&G + Bliss) The page is alive but calm: a slow event-type ticker (≥25s loop), a slow gallery carousel, gentle fade-up on scroll (<1s, content never invisible without JS), card/photo lift on hover. Nothing bounces, flashes or autoplays fast; all motion off under reduced-motion.

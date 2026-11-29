@@ -1,3 +1,4 @@
+document.documentElement.classList.add("js");
 (function () {
   var btn = document.querySelector('.nav__toggle');
   var nav = document.querySelector('.nav');
@@ -69,4 +70,69 @@
       f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
     }
   });
+})();
+
+(function () {
+  var car = document.querySelector('#gallery .car');
+  if (!car) return;
+  var track = car.querySelector('.gal');
+  var prev = car.querySelector('.car__prev'), next = car.querySelector('.car__next');
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var hover = false, focus = false, touch = false, hidden = document.hidden, touchT = null, timer = null;
+  function step() {
+    var l = track.querySelectorAll('li');
+    return l.length > 1 ? l[1].offsetLeft - l[0].offsetLeft : track.clientWidth;
+  }
+  function go(dir) {
+    var max = track.scrollWidth - track.clientWidth;
+    var behavior = mq.matches ? 'auto' : 'smooth';
+    var to = track.scrollLeft + dir * step();
+    if (dir > 0 && track.scrollLeft >= max - 4) to = 0;
+    else if (dir < 0 && track.scrollLeft <= 4) to = max;
+    track.scrollTo({ left: to, behavior: behavior });
+  }
+  prev.addEventListener('click', function () { go(-1); });
+  next.addEventListener('click', function () { go(1); });
+  function tick() { if (!hover && !focus && !touch && !hidden && !mq.matches) go(1); }
+  function start() {
+    if (timer) clearInterval(timer), timer = null;
+    if (!mq.matches) timer = setInterval(tick, 6000);
+  }
+  car.addEventListener('mouseenter', function () { hover = true; });
+  car.addEventListener('mouseleave', function () { hover = false; });
+  car.addEventListener('focusin', function () { focus = true; });
+  car.addEventListener('focusout', function (e) { if (!car.contains(e.relatedTarget)) focus = false; });
+  function hold() { touch = true; clearTimeout(touchT); }
+  function release() { clearTimeout(touchT); touchT = setTimeout(function () { touch = false; }, 6000); }
+  track.addEventListener('touchstart', hold, { passive: true });
+  track.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') hold(); });
+  track.addEventListener('touchend', release);
+  track.addEventListener('touchcancel', release);
+  track.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') release(); });
+  document.addEventListener('visibilitychange', function () { hidden = document.hidden; });
+  if (mq.addEventListener) mq.addEventListener('change', start);
+  start();
+})();
+
+(function () {
+  var nav = document.querySelector('.nav');
+  if (!nav) return;
+  function upd() { nav.classList.toggle('is-scrolled', window.scrollY > 12); }
+  window.addEventListener('scroll', upd, { passive: true });
+  upd();
+})();
+
+(function () {
+  var els = document.querySelectorAll('[data-reveal]');
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!els.length || !('IntersectionObserver' in window) || mq.matches) {
+    els.forEach(function (e) { e.classList.add('is-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (ents) {
+    ents.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (e) { io.observe(e); });
 })();
