@@ -28,7 +28,7 @@ Write `&amp;` for an ampersand (&) inside the HTML.
 3. Under **Build and deployment**, choose **Deploy from a branch**, pick your branch (usually `main`) and the folder: **/ (root)** if `index.html` is at the top of the repository, or **/site** if it is inside a `site` folder. (GitHub only offers root or `/docs`; if `/site` is not listed, move these files to the repository root or into `docs`.)
 4. Save. After a minute or two GitHub shows the web address of your site.
 
-Once you know the web address, you can add a `<link rel="canonical" href="...">` tag in the `<head>` and make the image addresses full URLs: `og:image`, `twitter:image`, and the `"image"` line inside the `<script type="application/ld+json">` block (for example `https://your-address/assets/photos/leopard-wild-one.webp`) so link previews work everywhere.
+The live address is set to `https://carlos-e-ibarra.github.io/websites/creations-by-marcy/`: it appears in the canonical link, `og:url`, `og:image`, `twitter:image` and the JSON-LD `url`/`image`. The share-preview image is `assets/og-image.jpg` (1200×630). If the site moves to its own domain, replace that address in those places in `index.html`.
 
 ## A note about photos with licensed characters
 
