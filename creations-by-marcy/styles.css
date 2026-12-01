@@ -140,7 +140,10 @@ h2{font-weight:500;font-size:32px;line-height:1.1;letter-spacing:-.02em}
 .addons li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;border-bottom:1px solid var(--soft)}
 .addons__name{font-weight:400;flex:1 1 auto;min-width:0}
 .addons__name small{font-weight:400;color:var(--muted);font-size:16px}
-.addons__price{text-align:right;color:var(--rose);font-family:var(--font-display);font-weight:400;font-size:21px;white-space:nowrap;flex:none}
+.addons__price{text-align:right;white-space:nowrap;flex:none}
+.addons__fig{color:var(--rose);font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1}
+.addons__q{color:var(--muted);font-size:16px}
+.addons__price::before{content:"\200b";font-family:var(--font-display);font-size:26px;line-height:1}
 .calc{margin-top:0;background:var(--white);border:1px solid var(--soft);border-radius:var(--r-md);padding:28px 24px}
 .calc__row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:16px}
 .calc label{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);flex:1 1 100%}
@@ -152,7 +155,7 @@ h2{font-weight:500;font-size:32px;line-height:1.1;letter-spacing:-.02em}
   .pkgs{grid-template-columns:repeat(3,1fr);gap:56px;margin-top:64px;align-items:start}
   .pkg{max-width:none}
   .addons{grid-template-columns:1fr 1fr;column-gap:80px;margin-top:56px}
-  .addons__price{font-size:22px}
+  .addons__fig,.addons__price::before{font-size:28px}
   .calc{display:grid;grid-template-columns:1fr auto;grid-template-areas:'h row' 'n row';column-gap:48px;row-gap:8px;align-items:center;padding:40px 48px}
   .calc h3{grid-area:h;align-self:end}
   .calc__row{grid-area:row;margin-top:0;justify-content:flex-end}
