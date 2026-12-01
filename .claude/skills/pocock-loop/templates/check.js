@@ -61,6 +61,9 @@ const PAL = PALETTE.map(hex);
     const H = await page.evaluate(() => document.body.scrollHeight);
     for (let y = 0; y < H; y += h / 2) { await page.evaluate(v => window.scrollTo(0, v), y); await page.waitForTimeout(80); }
     await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(400);
+    // carousels scroll sideways, so vertical scrolling never loads their lazy images: force them, then wait
+    await page.evaluate(() => Promise.all([...document.images].map(i => { i.loading = 'eager';
+      return i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 5000); }); })));
     await page.screenshot({ path: `${OUT}/${vp}-full.png`, fullPage: true });
 
     const r = await page.evaluate(({ FONTS }) => {

@@ -1,4 +1,5 @@
-// Deterministic checks. Usage: node run/check.js <issueNumber>   (runs checks for issues 1..N)
+// Creations By Marcy feedback loop (pocock-loop template, config filled from brief.md + checklist.md v2).
+// Usage: node check.js <issueNumber>   (runs checks for issues 1..N). SITE=/path/to/site overrides the served folder.
 // Writes renders to run/renders/ at scale 0.5 and prints PASS or a list of failures.
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -7,25 +8,31 @@ const ISSUE = parseInt(process.argv[2] || '1', 10);
 const SITE = process.env.SITE || path.join(__dirname, '..');
 const OUT = path.join(__dirname, 'renders');
 
-const PALETTE = ['#1C0F16', '#FFFFFF', '#FFF4F8', '#FDE4EF', '#D6336C', '#F4A6C6', '#6E4A5C', '#000000'];
-const FONTS = ['Bricolage Grotesque', 'DM Sans'];
-const RADII = [0, 8, 16];          // plus "fully round" (>= half of the smaller side, or >= 999px)
-const ALLOWED_PRICES = [350, 500, 625, 55, 45, 20, 550, 485, 125, 150, 22, 132];
+// ===== CONFIG: fill from brief.md and checklist.md =====
+const PALETTE = ['#1C0F16', '#FFFFFF', '#FFFBF7', '#FFF4F8', '#FDE4EF', '#D6336C', '#F4A6C6', '#6E4A5C']; // checklist v2 rule 1
+const FONTS = ['Playfair Display', 'DM Sans'];     // checklist v2 rule 2 (wordmark is an image)
+const RADII = [0, 8, 16];                          // checklist v2 rule 3; arches pass as "fully round"
+const ALLOWED_PRICES = [350, 500, 625, 55, 45, 20, 550, 485, 125, 150, 22, 132]; // brief.md facts only
 
+// Protected content per issue. Checks accumulate: issue N also checks 1..N-1. All verbatim from brief.md.
 const BY_ISSUE = {
-  1: { text: ['Creations By Marcy', 'San Diego', 'Oceanside', 'Vista'],
+  1: { text: ['Creations By Marcy', 'Balloon backdrops for all your event needs', 'San Diego, Oceanside & Vista'],
        hrefs: ['https://ig.me/m/creationsbymarcy', 'sms:+16194509397', 'tel:+16194509397', 'mailto:Creatormarcy@gmail.com'] },
-  2: { text: ['1 Panel Backdrop', '2 Panel Backdrop', '3 Panel Backdrop', '$350', '$500', '$625',
-              'Marquee Numbers', 'Character Cutouts', 'Chair w/ Rug', 'Cake Stands', 'Shimmer Walls', 'Balloon Arches',
-              'Balloon Bouquets', 'Easel', 'Grab & Go Garlands', '$22', '$132', 'size varies'], hrefs: [] },
-  3: { text: ['non-refundable', 'deposit', 'Delivery', 'pickup', '@creationsbymarcy', '@balloonsbymarcy', 'Marcelle Ulloa'],
+  2: { text: ['1 Panel Backdrop', '2 Panel Backdrop', '3 Panel Backdrop', 'Starting at', '$350 & up', '$500 & up', '$625 & up',
+              'Starting prices. Final pricing depends on your event details, design, customizations and location.',
+              'Marquee Numbers', '$55', 'Character Cutouts', 'size varies', 'Chair w/ Rug', '$45', 'Cake Stands', '$20',
+              'Shimmer Walls', '$550 & up', 'Balloon Arches', '$485 & up', 'Balloon Bouquets', '$125 & up',
+              'Easel', '$150 & up', 'Grab & Go Garlands', '$22', '6 ft = $132', 'Delivery & Pickup Fee Not Included'], hrefs: [] },
+  3: { text: ['non-refundable deposit', '@creationsbymarcy', '@balloonsbymarcy', 'Marcelle Ulloa', '(619) 450-9397', 'Creatormarcy@gmail.com'],
        hrefs: ['https://instagram.com/balloonsbymarcy'], minImages: 17 },
-  4: { text: ['$350 & up', '$500 & up', '$625 & up', '$550 & up', '$485 & up', '$125 & up', '$150 & up', 'Delivery & Pickup Fee Not Included'], hrefs: [], head: true },
+  4: { text: [], hrefs: [], head: true },
 };
+// Section spacing minimums (px): mobile < 500px wide, desktop otherwise. JSON-LD check expects LocalBusiness + a phone; edit below if not.
+// =========================================================
 
 function serve() {
   const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png',
-                  '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.json': 'application/json' };
+                  '.webp': 'image/webp', '.avif': 'image/avif', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.json': 'application/json' };
   return new Promise(res => {
     const s = http.createServer((q, r) => {
       let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
@@ -60,6 +67,9 @@ const PAL = PALETTE.map(hex);
     const H = await page.evaluate(() => document.body.scrollHeight);
     for (let y = 0; y < H; y += h / 2) { await page.evaluate(v => window.scrollTo(0, v), y); await page.waitForTimeout(80); }
     await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(400);
+    // carousels scroll sideways, so vertical scrolling never loads their lazy images: force them, then wait
+    await page.evaluate(() => Promise.all([...document.images].map(i => { i.loading = 'eager';
+      return i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 5000); }); })));
     await page.screenshot({ path: `${OUT}/${vp}-full.png`, fullPage: true });
 
     const r = await page.evaluate(({ FONTS }) => {
@@ -125,16 +135,16 @@ const PAL = PALETTE.map(hex);
     }
     if (offPal.length) fails.push(`${P} colors outside palette: ${[...new Set(offPal)].slice(0, 6).join('; ')}`);
     const badR = r.radii.filter(([rad, side, , raw]) => !(RADII.includes(Math.round(rad)) || rad >= side / 2 - 1 || rad >= 999 || raw.includes('%') && parseFloat(raw) >= 50));
-    if (badR.length) fails.push(`${P} radius outside scale (0/8/16/round): ${[...new Set(badR.map(b => b[2] + '=' + b[3]))].slice(0, 6).join(', ')}`);
-    const minGap = w < 500 ? 64 : 96; const tight = r.gaps.filter(([, g]) => g < minGap);
+    if (badR.length) fails.push(`${P} radius outside scale (0/8/16/round/arch): ${[...new Set(badR.map(b => b[2] + '=' + b[3]))].slice(0, 6).join(', ')}`);
+    const minGap = w < 500 ? 64 : 120; /* checklist v2 rule 9 */ const tight = r.gaps.filter(([, g]) => g < minGap);
     if (tight.length) fails.push(`${P} section spacing < ${minGap}px before: ${tight.map(t => t.join('=')).join(', ')}`);
     if (r.lowContrast.length) fails.push(`${P} text below WCAG AA contrast: ${[...new Set(r.lowContrast)].slice(0, 6).join(' | ')}`);
     if (r.smallTargets.length) fails.push(`${P} tap targets < 44px tall: ${[...new Set(r.smallTargets)].slice(0, 6).join(' | ')}`);
     if (want.head && vp === 'desktop') {
       const hd = r.head;
-      if (!/Creations By Marcy/.test(hd.title)) fails.push('[head] <title> must include "Creations By Marcy"');
+      if (!hd.title.includes(BY_ISSUE[1].text[0])) fails.push(`[head] <title> must include "${BY_ISSUE[1].text[0]}"`);
       if (!hd.desc) fails.push('[head] missing meta description'); if (!hd.og) fails.push('[head] missing og:image'); if (!hd.icon) fails.push('[head] missing favicon');
-      const ld = hd.ld.join(' '); if (!/LocalBusiness/.test(ld) || !/16194509397|619/.test(ld)) fails.push('[head] missing LocalBusiness JSON-LD with phone');
+      const ld = hd.ld.join(' '); if (!/LocalBusiness/.test(ld) || !/telephone/.test(ld)) fails.push('[head] missing LocalBusiness JSON-LD with phone');
       try { hd.ld.forEach(s => JSON.parse(s)); } catch (e) { fails.push('[head] JSON-LD does not parse'); }
     }
     await page.close();
