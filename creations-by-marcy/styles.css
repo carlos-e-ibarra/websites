@@ -126,7 +126,7 @@ h2{font-weight:500;font-size:32px;line-height:1.1;letter-spacing:-.02em}
 .pkg{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:380px;width:100%;margin-inline:auto}
 .pkg .arch{position:relative;width:100%;border-radius:var(--arch) var(--arch) var(--r-md) var(--r-md);box-shadow:0 20px 60px rgba(28,15,22,.1);transition:transform .5s ease}
 .pkg .arch::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.75);border-radius:var(--arch) var(--arch) 8px 8px;pointer-events:none}
-.pkg .arch img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.pkg .arch img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:center}
 .pkg:hover .arch{transform:translateY(-6px)}
 .pkg__body{padding-top:28px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .pkg h3,.calc h3{font-family:var(--font-display);font-weight:500;font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:0}
