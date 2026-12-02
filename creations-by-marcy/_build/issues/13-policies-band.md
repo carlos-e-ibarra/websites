@@ -1,6 +1,6 @@
 # 13 · Policies band reads as a real section
 blocked-by: 12
-status: open
+status: locked
 files: styles.css (index.html only for markup inside #policies)
 renders: desktop, mobile (#policies, plus the #gallery→#book seam)
 
