@@ -93,7 +93,9 @@ document.documentElement.classList.add("js");
   }
   prev.addEventListener('click', function () { go(-1); });
   next.addEventListener('click', function () { go(1); });
-  function tick() { if (!hover && !focus && !touch && !hidden && !mq.matches) go(1); }
+  var seen = !('IntersectionObserver' in window);
+  if (!seen) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(car);
+  function tick() { if (seen && !hover && !focus && !touch && !hidden && !mq.matches) go(1); }
   function start() {
     if (timer) clearInterval(timer), timer = null;
     if (!mq.matches) timer = setInterval(tick, 6000);
@@ -121,27 +123,40 @@ document.documentElement.classList.add("js");
   var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
   var items = [].slice.call(track.querySelectorAll('li'));
   var imgs = items.map(function (li) { return li.querySelector('img'); });
-  var raf = 0, on = false, AMT = 9; // max shift, % of the photo's width
+  var raf = 0, on = false, vis = false, AMT = 7; // max shift, % of the photo's width
+  var geo = [], half = 0, last = [];
+  function measure() {
+    // read layout once (on load/resize), never inside the scroll loop
+    half = track.clientWidth / 2;
+    var r = track.getBoundingClientRect(), sl = track.scrollLeft;
+    geo = items.map(function (li) { var b = li.getBoundingClientRect(); return { c: b.left - r.left + sl + b.width / 2, w: b.width }; });
+  }
   function paint() {
     raf = 0;
-    var r = track.getBoundingClientRect(), mid = r.left + r.width / 2;
-    for (var i = 0; i < items.length; i++) {
-      var b = items[i].getBoundingClientRect();
-      if (b.right < r.left - b.width || b.left > r.right + b.width) continue;
-      var d = (b.left + b.width / 2 - mid) / (r.width / 2 + b.width / 2);
-      d = Math.max(-1, Math.min(1, d));
-      imgs[i].style.setProperty('--px', (-d * AMT).toFixed(2) + '%');
+    var mid = track.scrollLeft + half;
+    for (var i = 0; i < geo.length; i++) {
+      var g = geo[i], d = (g.c - mid) / (half + g.w / 2);
+      if (d < -1.5 || d > 1.5) continue; // offscreen card: leave it
+      d = d < -1 ? -1 : d > 1 ? 1 : d;
+      var v = (-d * AMT).toFixed(1);
+      if (v !== last[i]) { last[i] = v; imgs[i].style.setProperty('--px', v + '%'); }
     }
   }
-  function queue() { if (on && !raf) raf = requestAnimationFrame(paint); }
+  function queue() { if (on && vis && !raf) raf = requestAnimationFrame(paint); }
   function setup() {
     on = !mq.matches;
     track.classList.toggle('is-px', on);
-    if (on) paint();
+    last = [];
+    if (on) { measure(); paint(); }
     else imgs.forEach(function (im) { im.style.removeProperty('--px'); });
   }
   track.addEventListener('scroll', queue, { passive: true });
-  window.addEventListener('resize', queue);
+  var rt = 0;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (on) { measure(); last = []; queue(); } }, 150); });
+  window.addEventListener('load', function () { if (on) { measure(); last = []; queue(); } });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; queue(); }, { rootMargin: '200px 0px' }).observe(track);
+  } else vis = true;
   if (mq.addEventListener) mq.addEventListener('change', setup);
   setup();
 
