@@ -1272,6 +1272,32 @@ html.motion .hero-media img.hero-slide.is-active { animation: pushin 9s ease-out
 .lg-bq { transform-box: view-box; transform-origin: 754px 330px; }
 @media (max-width: 800px) { .brand svg { height: 2.5rem; } .bar.is-scrolled .brand svg { height: 2.3rem; } }
 @media (prefers-reduced-motion: reduce) { .brand:hover .lg-bq { animation: none; } .brand svg { transition: none; } }
+
+/* dolly gallery: a plain photo grid until JS turns it into a 3D walk-through */
+#moments { padding-bottom: 0; overflow: visible; overflow-x: clip; }
+.dolly { position: relative; }
+.dolly-world.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem; padding: 0 var(--gutter) 3.5rem; max-width: 80rem; margin-inline: auto; }
+.dolly .card { margin: 0; }
+.dolly .card img, .dolly .card video { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; display: block; background: var(--line); max-height: none; }
+.dolly .card img[src*="phone-"] { filter: brightness(1.12) saturate(1.04); }
+.dolly-end { grid-column: 1 / -1; display: grid; justify-items: center; gap: 1rem; text-align: center; padding: 2rem 0 0; }
+.dolly-end-script { font-family: var(--script); font-size: 3.2rem; line-height: 1.1; }
+.dolly-bar, .dolly-skip { display: none; }
+.dolly.is-live .dolly-stage { position: sticky; top: var(--head-h, 8rem); height: calc(100svh - var(--head-h, 8rem)); overflow: hidden; perspective: 900px; perspective-origin: 50% 45%; background: radial-gradient(120% 90% at 50% 40%, #fff 0%, var(--page) 100%); }
+.dolly.is-live .dolly-world { position: absolute; inset: 0; display: block; padding: 0; max-width: none; transform-style: preserve-3d; will-change: transform; }
+.dolly.is-live .card { position: absolute; left: 50%; top: 46%; width: var(--card-w, 280px); transform: translate3d(var(--x), var(--y), var(--z)); backface-visibility: hidden; cursor: zoom-in; }
+.dolly.is-live .card img, .dolly.is-live .card video { box-shadow: 0 30px 60px -28px rgba(26,26,26,.55); }
+.dolly.is-live .card figcaption { display: none; }
+.dolly.is-live .dolly-end { position: absolute; left: 50%; top: 46%; width: min(36rem, 88vw); transform: translate3d(-50%, -50%, var(--z)); padding: 2.5rem 1.5rem; gap: 1.25rem; background: rgba(255,255,255,.9); border-top: 2px solid var(--ink); }
+.dolly.is-live .dolly-end:not(.is-near) a { pointer-events: none; }
+.dolly.is-live .dolly-bar { display: flex; position: absolute; left: 0; right: 0; bottom: 1.25rem; justify-content: space-between; align-items: flex-end; gap: 1rem; pointer-events: none; transition: opacity .3s; }
+.dolly.is-live.is-done .dolly-bar { opacity: 0; }
+.dolly.is-live .dolly-skip { display: inline-block; position: absolute; top: 1rem; right: var(--gutter-r); font-size: var(--fs-1); }
+@media (max-width: 800px) {
+  .dolly.is-live .dolly-stage { top: var(--head-h, 4.5rem); height: calc(100svh - var(--head-h, 4.5rem)); }
+  .dolly.is-live .dolly-bar { bottom: 3.75rem; }
+  .dolly-end-script { font-size: 2.1rem; }
+}
 </style>
 </head>
 <body>
@@ -1388,32 +1414,29 @@ html.motion .hero-media img.hero-slide.is-active { animation: pushin 9s ease-out
 
 <section id="moments" class="page band">
   <div class="wrap wide">
-    <div class="head"><p class="label">Our work</p><h2>Moments from past events</h2><p class="lede">Drag, swipe or use the arrows to spin through recent setups. Tap a photo to see it full size.</p></div>
+    <div class="head"><p class="label">Our work</p><h2>Moments from past events</h2><p class="lede">Real setups from real events. Scroll through, and tap any photo to see it full size.</p></div>
   </div>
-  <div class="reel-wrap">
-    <div class="reel gallery" id="reel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos from past events. Use the left and right arrow keys to browse.">
-      <figure class="card" data-title="Halloween flower bar" data-kicker="Holiday party"><img src="img/thumbs/phone-halloween-table.webp" data-full="img/phone-halloween-table.jpg" alt="Halloween flower bar table with a kraft bouquet of yellow, orange and red blooms tied with orange ribbon, a welcome sign, scissors and ribbon, in front of ghosts and a purple, black and orange balloon wall" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Halloween flower bar</span></figcaption></figure>
-      <figure class="card" data-title="Personalized mirror" data-kicker="Baptism"><img src="img/thumbs/phone-mirror-baptism-tight.webp" data-full="img/phone-mirror-baptism-tight.jpg" alt="Gold arched mirror with custom vinyl lettering reading Maya's Baptism 10.24.2026, under a white fringe umbrella" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Personalized mirror</span></figcaption></figure>
-      <figure class="card" data-title="Choosing stems" data-kicker="Flower bar"><img src="img/thumbs/pro-guest-choosing-flowers.webp" data-full="img/pro-guest-choosing-flowers.jpg" alt="A guest in a floral embroidered dress adding a bright pink gerbera to a bouquet of Queen Anne's lace and eucalyptus at the flower bar" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Choosing stems</span></figcaption></figure>
-      <figure class="card vid" data-title="The full setup" data-kicker="Flower bar"><video src="video/flower-bar-setup.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Video: flower bar under a white fringe umbrella with buckets of flowers and an arched mirror"></video><figcaption><span class="ct">The full setup</span></figcaption></figure>
-      <figure class="card" data-title="Mirror and blooms" data-kicker="Baby shower"><img src="img/thumbs/gallery-baby-shower-flowers.webp" data-full="img/gallery-baby-shower-flowers.webp" alt="Gold arched mirror with white custom lettering beside a fringe umbrella and buckets of baby&#39;s breath and pink flowers on a terracotta patio" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Mirror and blooms</span></figcaption></figure>
-      <figure class="card" data-title="A finished bouquet" data-kicker="Flower bar"><img src="img/thumbs/hero-bouquet.webp" data-full="img/hero-bouquet.webp" alt="A hand holding a finished kraft bouquet of peach carnations and baby's breath, tied with lilac and peach ribbon bows" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">A finished bouquet</span></figcaption></figure>
-      <figure class="card" data-title="Ribbon station" data-kicker="Flower bar"><img src="img/thumbs/gallery-ribbon-station-tight.webp" data-full="img/gallery-ribbon-station-tight.jpg" alt="Rainbow ribbon rack, kraft bouquet holders and a Flower Bar sign on a white table, beside buckets of bright flowers under a fringe umbrella and palm fronds" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Ribbon station</span></figcaption></figure>
-      <figure class="card" data-title="Peach and white" data-kicker="Baby shower"><img src="img/thumbs/pro-shower-00526.webp" data-full="img/pro-shower-00526.jpg" alt="A smiling guest in a floral dress holding a bouquet of peach roses and white daisies beside the flower buckets" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Peach and white</span></figcaption></figure>
-      <figure class="card" data-title="Welcome mirror" data-kicker="Baby shower"><img src="img/thumbs/pro-arched-mirror-welcome.webp" data-full="img/pro-arched-mirror-welcome.jpg" alt="Gold arched mirror with custom white lettering for a baby shower, under a fringe umbrella beside a framed QR code sign on a cream pedestal" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Welcome mirror</span></figcaption></figure>
-      <figure class="card" data-title="Tying the ribbon" data-kicker="Baby shower"><img src="img/thumbs/pro-guests-tying-bouquet.webp" data-full="img/pro-guests-tying-bouquet.jpg" alt="Overhead view of a guest and a little girl tying a bouquet with ribbon at the bouquet table" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Tying the ribbon</span></figcaption></figure>
-      <figure class="card" data-title="Slushie cart" data-kicker="Add-on cart"><img src="img/thumbs/slushie-machine-front.webp" data-full="img/slushie-machine-front.jpg" alt="Dual-flavor slushie machine with a yellow and a white slushie, red taps and a stainless front, beside cups and straws in front of a wooden fence with string lights" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Slushie cart</span></figcaption></figure>
-      <figure class="card" data-title="Snack bar cart" data-kicker="Add-on cart"><img src="img/thumbs/snack-cart-umbrella.webp" data-full="img/snack-cart-umbrella.jpg" alt="White snack bar cart with six stainless compartments beside a cream fringe umbrella on a garden patio" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Snack bar cart</span></figcaption></figure>
-      <figure class="card" data-title="Fresh blooms" data-kicker="Baby shower"><img src="img/thumbs/pro-gerbera-buckets.webp" data-full="img/pro-gerbera-buckets.jpg" alt="White buckets overflowing with coral gerberas, magenta and white daisies and eucalyptus under a fringe umbrella" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Fresh blooms</span></figcaption></figure>
-      <figure class="card" data-title="Picking flowers" data-kicker="Baby shower"><img src="img/thumbs/pro-guest-mom-daughter.webp" data-full="img/pro-guest-mom-daughter.jpg" alt="A guest in a lavender gown and a little girl in a white dress choosing flowers at the flower bar" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Picking flowers</span></figcaption></figure>
-      <figure class="card" data-title="Patio setup" data-kicker="Baby shower"><img src="img/thumbs/phone-mirror-baby-shower-patio.webp" data-full="img/phone-mirror-baby-shower-patio.jpg" alt="Gold arched mirror with custom white lettering beside a fringe umbrella and buckets of flowers on a terracotta patio at a baby shower" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Patio setup</span></figcaption></figure>
-      <figure class="card" data-title="Picking together" data-kicker="Baby shower"><img src="img/thumbs/pro-shower-00720.webp" data-full="img/pro-shower-00720.jpg" alt="The parents-to-be choosing a pink gerbera together from the flower buckets" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Picking together</span></figcaption></figure>
+  <div class="dolly" id="dolly">
+    <div class="dolly-stage">
+      <div class="dolly-world gallery">
+        <figure class="card" data-title="Halloween flower bar" data-kicker="Holiday party"><img src="img/thumbs/phone-halloween-table.webp" data-full="img/phone-halloween-table.jpg" alt="Halloween flower bar table with a kraft bouquet of yellow, orange and red blooms tied with orange ribbon, a welcome sign, scissors and ribbon, in front of ghosts and a purple, black and orange balloon wall" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Halloween flower bar</span></figcaption></figure>
+        <figure class="card" data-title="Personalized mirror" data-kicker="Baptism"><img src="img/thumbs/phone-mirror-baptism-tight.webp" data-full="img/phone-mirror-baptism-tight.jpg" alt="Gold arched mirror with custom vinyl lettering reading Maya's Baptism 10.24.2026, under a white fringe umbrella" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Personalized mirror</span></figcaption></figure>
+        <figure class="card" data-title="Choosing stems" data-kicker="Flower bar"><img src="img/thumbs/pro-guest-choosing-flowers.webp" data-full="img/pro-guest-choosing-flowers.jpg" alt="A guest in a floral embroidered dress adding a bright pink gerbera to a bouquet of Queen Anne's lace and eucalyptus at the flower bar" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Choosing stems</span></figcaption></figure>
+        <figure class="card vid" data-title="The full setup" data-kicker="Flower bar"><video src="video/flower-bar-setup.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Video: flower bar under a white fringe umbrella with buckets of flowers and an arched mirror"></video><figcaption><span class="ct">The full setup</span></figcaption></figure>
+        <figure class="card" data-title="Mirror and blooms" data-kicker="Baby shower"><img src="img/thumbs/gallery-baby-shower-flowers.webp" data-full="img/gallery-baby-shower-flowers.webp" alt="Gold arched mirror with white custom lettering beside a fringe umbrella and buckets of baby&#39;s breath and pink flowers on a terracotta patio" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Mirror and blooms</span></figcaption></figure>
+        <figure class="card" data-title="A finished bouquet" data-kicker="Flower bar"><img src="img/thumbs/hero-bouquet.webp" data-full="img/hero-bouquet.webp" alt="A hand holding a finished kraft bouquet of peach carnations and baby's breath, tied with lilac and peach ribbon bows" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">A finished bouquet</span></figcaption></figure>
+        <figure class="card" data-title="Ribbon station" data-kicker="Flower bar"><img src="img/thumbs/gallery-ribbon-station-tight.webp" data-full="img/gallery-ribbon-station-tight.jpg" alt="Rainbow ribbon rack, kraft bouquet holders and a Flower Bar sign on a white table, beside buckets of bright flowers under a fringe umbrella and palm fronds" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Ribbon station</span></figcaption></figure>
+        <figure class="card" data-title="Slushie cart" data-kicker="Add-on cart"><img src="img/thumbs/slushie-machine-front.webp" data-full="img/slushie-machine-front.jpg" alt="Dual-flavor slushie machine with a yellow and a white slushie, red taps and a stainless front, beside cups and straws in front of a wooden fence with string lights" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Slushie cart</span></figcaption></figure>
+        <figure class="card" data-title="Snack bar cart" data-kicker="Add-on cart"><img src="img/thumbs/snack-cart-umbrella.webp" data-full="img/snack-cart-umbrella.jpg" alt="White snack bar cart with six stainless compartments beside a cream fringe umbrella on a garden patio" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Snack bar cart</span></figcaption></figure>
+        <figure class="card" data-title="Picking together" data-kicker="Baby shower"><img src="img/thumbs/pro-shower-00720.webp" data-full="img/pro-shower-00720.jpg" alt="The parents-to-be choosing a pink gerbera together from the flower buckets" width="640" height="800" loading="lazy" decoding="async" draggable="false"><figcaption><span class="ct">Picking together</span></figcaption></figure>
+        <div class="dolly-end"><p class="dolly-end-script">Picture this at your event</p><a class="cta" href="#quote">Request a quote</a><a class="tlink" href="#packages">See packages &amp; prices</a></div>
+      </div>
+      <div class="wrap wide dolly-bar" aria-hidden="true">
+        <div class="reel-now"><span class="reel-kicker" id="dolly-kicker"></span><span class="reel-title" id="dolly-title"></span></div>
+        <span class="reel-count" id="dolly-count"></span>
+      </div>
+      <a class="tlink dolly-skip" href="#how">Skip gallery</a>
     </div>
-    <div class="wrap wide reel-bar">
-      <div class="reel-now" aria-hidden="true"><span class="reel-kicker" id="reel-kicker"></span><span class="reel-title" id="reel-title"></span></div>
-      <div class="reel-ctrl"><span class="reel-count" id="reel-count" aria-hidden="true"></span><button type="button" class="reel-btn" id="reel-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="reel-btn" id="reel-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    </div>
-    <p class="wrap wide reel-cta"><span>Picture this at your event.</span> <a class="tlink" href="#quote">Request a quote</a></p>
   </div>
 </section>
 
@@ -2185,6 +2208,6 @@ html.motion .hero-media img.hero-slide.is-active { animation: pushin 9s ease-out
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/motion.js"></script>
-<script src="js/reel.js"></script>
+<script src="js/dolly.js"></script>
 </body>
 </html>
