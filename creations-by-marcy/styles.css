@@ -126,7 +126,7 @@ h2{font-weight:500;font-size:32px;line-height:1.1;letter-spacing:-.02em}
 .pkg{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:380px;width:100%;margin-inline:auto}
 .pkg .arch{position:relative;width:100%;border-radius:var(--arch) var(--arch) var(--r-md) var(--r-md);box-shadow:0 20px 60px rgba(28,15,22,.1);transition:transform .5s ease}
 .pkg .arch::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.75);border-radius:var(--arch) var(--arch) 8px 8px;pointer-events:none}
-.pkg .arch img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.pkg .arch img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:center}
 .pkg:hover .arch{transform:translateY(-6px)}
 .pkg__body{padding-top:28px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .pkg h3,.calc h3{font-family:var(--font-display);font-weight:500;font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:0}
@@ -183,9 +183,16 @@ h2{font-weight:500;font-size:32px;line-height:1.1;letter-spacing:-.02em}
 .gal__btn,.lb__nav{font-family:var(--font-body)}
 .gal__btn{position:relative;color:inherit;display:block;width:100%;padding:0;border:0;background:var(--soft);border-radius:var(--arch) var(--arch) var(--r-md) var(--r-md);box-shadow:0 20px 50px rgba(28,15,22,.1);overflow:hidden;cursor:zoom-in;aspect-ratio:3/4}
 .gal__btn::after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.75);border-radius:var(--arch) var(--arch) 8px 8px;pointer-events:none}
-.gal__btn img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-.gal__btn:hover img{transform:scale(1.03)}
-@media (prefers-reduced-motion:reduce){.gal__btn img,.car__btn{transition:none}.gal__btn:hover img{transform:none}}
+.gal__btn img{width:100%;height:100%;object-fit:cover;transform:translate3d(var(--px,0%),0,0) scale(var(--zs,1));transition:transform .6s ease}
+.gal__btn:hover img{--zs:1.03}
+/* parallax: photo is wider than its frame and slides against the scroll */
+.gal.is-px .gal__btn img{--zs:1.24;transition:none;will-change:transform}
+.gal.is-px .gal__btn:hover img{--zs:1.27}
+.gal.is-px{cursor:grab}
+.gal.is-drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none;-webkit-user-select:none}
+.gal.is-drag .gal__btn{cursor:grabbing}
+.gal img{-webkit-user-drag:none}
+@media (prefers-reduced-motion:reduce){.gal__btn img,.car__btn{transition:none}.gal__btn:hover img{--zs:1}}
 /* policies */
 .policies{text-align:center}
 .pol{display:grid;gap:44px;margin:44px auto 0;padding:0;list-style:none;max-width:980px}

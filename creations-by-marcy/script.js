@@ -115,6 +115,90 @@ document.documentElement.classList.add("js");
 })();
 
 (function () {
+  // Gallery parallax + mouse drag. Touch keeps native swipe; reduced motion turns it all off.
+  var track = document.querySelector('#gallery .gal');
+  if (!track) return;
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var items = [].slice.call(track.querySelectorAll('li'));
+  var imgs = items.map(function (li) { return li.querySelector('img'); });
+  var raf = 0, on = false, AMT = 9; // max shift, % of the photo's width
+  function paint() {
+    raf = 0;
+    var r = track.getBoundingClientRect(), mid = r.left + r.width / 2;
+    for (var i = 0; i < items.length; i++) {
+      var b = items[i].getBoundingClientRect();
+      if (b.right < r.left - b.width || b.left > r.right + b.width) continue;
+      var d = (b.left + b.width / 2 - mid) / (r.width / 2 + b.width / 2);
+      d = Math.max(-1, Math.min(1, d));
+      imgs[i].style.setProperty('--px', (-d * AMT).toFixed(2) + '%');
+    }
+  }
+  function queue() { if (on && !raf) raf = requestAnimationFrame(paint); }
+  function setup() {
+    on = !mq.matches;
+    track.classList.toggle('is-px', on);
+    if (on) paint();
+    else imgs.forEach(function (im) { im.style.removeProperty('--px'); });
+  }
+  track.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  if (mq.addEventListener) mq.addEventListener('change', setup);
+  setup();
+
+  var down = false, moved = false, x0 = 0, s0 = 0, lastX = 0, lastT = 0, v = 0, glide = 0;
+  track.addEventListener('pointerdown', function (e) {
+    if (!on || e.pointerType !== 'mouse' || e.button !== 0) return;
+    cancelAnimationFrame(glide);
+    down = true; moved = false; x0 = lastX = e.clientX; s0 = track.scrollLeft; lastT = e.timeStamp; v = 0;
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) < 6) return;
+    if (!moved) { moved = true; track.classList.add('is-drag'); }
+    var dt = e.timeStamp - lastT;
+    if (dt > 0) v = 0.8 * ((e.clientX - lastX) / dt) + 0.2 * v;
+    lastX = e.clientX; lastT = e.timeStamp;
+    track.scrollLeft = s0 - dx;
+  });
+  function end() {
+    if (!down) return;
+    down = false;
+    if (!moved) return;
+    var vel = Math.max(-40, Math.min(40, v * 16)); // px per frame
+    (function coast() {
+      vel *= 0.92;
+      track.scrollLeft -= vel;
+      if (Math.abs(vel) > 0.5) glide = requestAnimationFrame(coast);
+      else settle();
+    })();
+  }
+  function settle() {
+    // land on the nearest card, the same spot scroll-snap would pick
+    var r = track.getBoundingClientRect();
+    var pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+    var best = 0, bd = Infinity;
+    items.forEach(function (li) {
+      var off = li.getBoundingClientRect().left - r.left - pad;
+      if (Math.abs(off) < bd) { bd = Math.abs(off); best = off; }
+    });
+    var to = track.scrollLeft + best, t0 = performance.now();
+    (function ease() {
+      var k = Math.min(1, (performance.now() - t0) / 350);
+      track.scrollLeft += (to - track.scrollLeft) * (k < 1 ? 0.25 : 1);
+      if (k < 1) glide = requestAnimationFrame(ease);
+      else track.classList.remove('is-drag');
+    })();
+  }
+  window.addEventListener('pointerup', end);
+  window.addEventListener('blur', end);
+  // a drag shouldn't open the lightbox
+  track.addEventListener('click', function (e) {
+    if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+  }, true);
+})();
+
+(function () {
   var nav = document.querySelector('.nav');
   if (!nav) return;
   function upd() { nav.classList.toggle('is-scrolled', window.scrollY > 12); }
