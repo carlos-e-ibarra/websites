@@ -138,11 +138,13 @@
       <form class="calc" onsubmit="return false">
         <h3>Grab &amp; Go Garlands</h3>
         <div class="calc__row">
-          <label for="garland-ft">Garland length (feet)</label>
-          <input id="garland-ft" type="number" inputmode="numeric" min="1" max="200" step="1" value="6">
-          <output for="garland-ft" id="garland-total" aria-live="polite">$132</output>
+          <div class="calc__field">
+            <label for="garland-ft">Garland length (feet)</label>
+            <div class="calc__eq"><div class="calc__pill"><input id="garland-ft" type="number" inputmode="numeric" min="1" max="200" step="1" value="6"><span class="calc__unit" aria-hidden="true">ft</span></div><span class="calc__x" aria-hidden="true">&times; $22 per ft</span></div>
+          </div>
+          <div class="calc__result"><span class="calc__est">Estimate</span><output for="garland-ft" id="garland-total" aria-live="polite">$132</output></div>
         </div>
-        <p class="calc__note"><strong class="calc__rate">$22 per ft</strong>, based on colors (ex: 6 ft = $132). Enter a length for an estimate.</p>
+        <p class="calc__note"><strong class="calc__rate">$22 per ft</strong>, based on colors <span class="calc__ex">(ex: 6 ft = $132)</span>. Enter a length for an estimate.</p>
       </form>
     </div>
   </section>

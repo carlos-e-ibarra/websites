@@ -130,6 +130,21 @@ h2{font-weight:500;font-size:32px;line-height:1.1;letter-spacing:-.02em}
 .pkg:hover .arch{transform:translateY(-6px)}
 .pkg__body{padding-top:28px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .pkg h3,.calc h3{font-family:var(--font-display);font-weight:500;font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:0}
+.calc{display:grid;gap:12px;background:var(--white);border:1px solid var(--soft);border-radius:var(--r-md);padding:32px 20px;box-shadow:0 20px 60px rgba(28,15,22,.08)}
+.calc__row{display:grid;gap:20px;align-items:end;margin-top:12px}
+.calc label{display:block;margin-bottom:10px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.calc__pill{display:flex;align-items:center;min-height:56px;width:150px;background:var(--ivory);border:1px solid var(--soft);border-radius:999px;padding:0 22px 0 8px}
+.calc__pill:focus-within{outline:2px solid var(--rose);outline-offset:2px}
+.calc input{width:100%;min-width:0;min-height:56px;font:400 28px var(--font-body);color:var(--ink);border:0;background:transparent;padding:0 12px;outline:none}
+.calc__unit{font-size:16px;color:var(--muted)}
+.calc__result{display:flex;flex-direction:column;align-items:flex-start;padding-top:16px;border-top:1px solid var(--soft)}
+.calc__eq{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.calc__x{font-size:16px;color:var(--muted);white-space:nowrap}
+.calc__est{display:block;margin-bottom:10px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.calc output{display:flex;align-items:center;min-height:56px;font-family:var(--font-display);font-weight:400;font-size:44px;line-height:1;letter-spacing:-.01em;color:var(--rose)}
+.calc__note{margin:0;color:var(--ink);font-size:16px;text-wrap:balance}
+.calc__ex{white-space:nowrap}
+.calc__rate{font-weight:500}
 .pkg__price{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--font-display);font-weight:400;font-size:32px;line-height:1.1;letter-spacing:-.01em;color:var(--rose)}
 .pkg__price span{font-family:var(--font-body);font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .note{margin:48px auto 0;color:var(--muted);max-width:60ch;text-align:center}
@@ -144,21 +159,15 @@ h2{font-weight:500;font-size:32px;line-height:1.1;letter-spacing:-.02em}
 .addons__fig{color:var(--rose);font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1}
 .addons__q{color:var(--muted);font-size:16px}
 .addons__price::before{content:"\200b";font-family:var(--font-display);font-size:26px;line-height:1}
-.calc{margin-top:0;background:var(--white);border:1px solid var(--soft);border-radius:var(--r-md);padding:28px 24px}
-.calc__row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:16px}
-.calc label{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);flex:1 1 100%}
-.calc input{width:120px;min-height:56px;font:400 24px var(--font-body);color:var(--ink);border:1px solid var(--soft);border-radius:var(--r-sm);padding:0 14px;background:var(--ivory)}
-.calc output{font-family:var(--font-display);font-weight:400;font-size:40px;line-height:1;letter-spacing:-.01em;color:var(--rose);min-width:3ch}
-.calc__note{margin:12px 0 0;color:var(--ink);font-size:16px}
-.calc__rate{color:var(--rose);font-weight:500}
 @media (min-width:900px){
   .pkgs{grid-template-columns:repeat(3,1fr);gap:56px;margin-top:64px;align-items:start}
   .pkg{max-width:none}
   .addons{grid-template-columns:1fr 1fr;column-gap:80px;margin-top:56px}
   .addons__fig,.addons__price::before{font-size:28px}
-  .calc{display:grid;grid-template-columns:1fr auto;grid-template-areas:'h row' 'n row';column-gap:48px;row-gap:8px;align-items:center;padding:40px 48px}
+  .calc{display:grid;grid-template-columns:1fr auto;grid-template-areas:'h row' 'n row';column-gap:64px;row-gap:8px;align-items:center;padding:48px 56px}
   .calc h3{grid-area:h;align-self:end}
-  .calc__row{grid-area:row;margin-top:0;justify-content:flex-end}
+  .calc__row{grid-area:row;margin-top:0;grid-template-columns:auto auto;gap:32px;align-items:end}
+  .calc__result{border-top:0;padding-top:0;padding-left:32px;border-left:1px solid var(--soft)}
   .calc__note{grid-area:n;margin:0;align-self:start}
 }
 @media (prefers-reduced-motion:reduce){.pkg .arch{transition:none}.pkg:hover .arch{transform:none}}
