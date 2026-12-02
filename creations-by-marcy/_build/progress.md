@@ -79,3 +79,4 @@
 - 14 r2 (builder): equation row [length] × $22 per ft = estimate, no arch, no rose top border; orchestrator kept "(ex: 6 ft = $132)" on one line. brief FAIL (estimate label weak, "=" hanging on mobile) · system FAIL (broken equation on mobile, qualifier style unlike add-ons).
 - 14 r3 (orchestrator): two parallel columns, caps label over value ("ESTIMATE" over 44px figure, same 56px box as the pill), soft-pink divider. brief FAIL (estimate label still reads as a caption; rate small) · system FAIL (desktop clusters unbalanced; units compete). 3 consecutive fails → CHECKPOINT, asked user. Craft passed r1 (blind). Backups *.14-r1..r3.
 - 13 LOCKED (user chose 'One confirm round'; that round had already run: brief PASS · craft PASS · system FAIL → locked as is, per the option's terms).
+- 14 LOCKED at r3 (user: "use 14-r3"). RUN 3 DONE: 12 won, 13 locked (2/3 confirm), 14 locked (craft pass). Phase 6: human QA.

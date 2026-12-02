@@ -1,6 +1,6 @@
 # 14 · Garland calculator feels designed
 blocked-by: 12
-status: open
+status: locked
 files: styles.css (index.html only inside .calc; script.js only if the calc logic must move)
 renders: desktop, mobile (.calc inside #add-ons)
 
