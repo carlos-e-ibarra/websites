@@ -247,8 +247,8 @@ document.documentElement.classList.add("js");
   function setZoom(on, fx, fy) {
     if (on) {
       var fit = img.getBoundingClientRect();
-      var w = Math.max(fit.width * 2, Math.min(img.naturalWidth || 1200, fit.width * 3));
-      var h = w * (img.naturalHeight || 960) / (img.naturalWidth || 1200);
+      var w = Math.max(fit.width * 2, Math.min(img.naturalWidth || 2400, fit.width * 3));
+      var h = w * (img.naturalHeight || 1800) / (img.naturalWidth || 2400);
       zm.classList.add('is-zoomed');
       img.style.width = w + 'px';
       img.style.height = h + 'px';
@@ -262,6 +262,7 @@ document.documentElement.classList.add("js");
   }
   function open() {
     btn.classList.remove('is-hover');
+    if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
     zm.hidden = false;
     document.body.style.overflow = 'hidden';
     close.focus();

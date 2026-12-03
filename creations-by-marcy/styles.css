@@ -163,7 +163,7 @@ h2{font-weight:500;font-size:32px;line-height:1.1;letter-spacing:-.02em}
 /* spotlight: the 3 panel backdrop, big and frameless with zoom */
 .pkg--star{max-width:none}
 .star__photo{position:relative;display:block;width:calc(100% + 2*var(--gutter));margin-inline:calc(var(--gutter)*-1);padding:0;border:0;background:var(--soft);overflow:hidden;cursor:zoom-in;color:inherit;font:inherit}
-.star__photo img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;transition:transform .35s ease}
+.star__photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .35s ease}
 .star__photo.is-hover img{transform:scale(2);transition:none}
 .star__hint{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--r-full);background:rgba(28,15,22,.72);color:var(--white);font:500 12px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;pointer-events:none;transition:opacity .2s}
 .star__photo.is-hover .star__hint{opacity:0}
