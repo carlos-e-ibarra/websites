@@ -103,18 +103,29 @@
       <p data-reveal class="eyebrow">Panel backdrops</p>
       <h2 data-reveal id="packages-h">Backdrop <em>packages</em></h2>
       <div class="pkgs">
-        <article class="pkg" data-reveal>
-          <div class="arch"><img src="assets/photos/pkg-1-panel-sea-you-soon-baby.webp" alt="Sea You Soon Baby 1 panel balloon backdrop" width="1200" height="960" loading="lazy" decoding="async"></div>
-          <div class="pkg__body"><h3>1 Panel Backdrop</h3><p class="pkg__price"><span>Starting at</span> $350 &amp; up</p></div>
+        <article class="pkg pkg--star" data-reveal>
+          <button type="button" class="star__photo" id="star-photo" aria-haspopup="dialog" aria-label="Zoom in on the 3 panel backdrop photo">
+            <img src="assets/photos/pkg-3-panel-atreus-dino.webp" alt="Dino first birthday 3 panel balloon backdrop" width="1200" height="960" loading="lazy" decoding="async">
+            <span class="star__hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>Zoom in</span>
+          </button>
+          <div class="pkg__body star__body">
+            <p class="star__tag">Top of the line</p>
+            <h3>3 Panel Backdrop</h3>
+            <p class="star__lede">Our biggest, most detailed setup. Three panels wrapped in a full balloon garland with themed details, made to be the centerpiece of your event.</p>
+            <p class="pkg__price"><span>Starting at</span> $625 &amp; up</p>
+            <a class="btn btn--accent" href="https://ig.me/m/creationsbymarcy">DM to book</a>
+          </div>
         </article>
-        <article class="pkg" data-reveal>
-          <div class="arch"><img src="assets/photos/pkg-2-panel-cielito-lindo.webp" alt="Cielito Lindo 2 panel balloon backdrop" width="1200" height="960" loading="lazy" decoding="async"></div>
-          <div class="pkg__body"><h3>2 Panel Backdrop</h3><p class="pkg__price"><span>Starting at</span> $500 &amp; up</p></div>
-        </article>
-        <article class="pkg" data-reveal>
-          <div class="arch"><img src="assets/photos/pkg-3-panel-atreus-dino.webp" alt="Dino first birthday 3 panel balloon backdrop" width="1200" height="960" loading="lazy" decoding="async"></div>
-          <div class="pkg__body"><h3>3 Panel Backdrop</h3><p class="pkg__price"><span>Starting at</span> $625 &amp; up</p></div>
-        </article>
+        <div class="pkgs__more">
+          <article class="pkg" data-reveal>
+            <div class="arch"><img src="assets/photos/pkg-1-panel-sea-you-soon-baby.webp" alt="Sea You Soon Baby 1 panel balloon backdrop" width="1200" height="960" loading="lazy" decoding="async"></div>
+            <div class="pkg__body"><h3>1 Panel Backdrop</h3><p class="pkg__price"><span>Starting at</span> $350 &amp; up</p></div>
+          </article>
+          <article class="pkg" data-reveal>
+            <div class="arch"><img src="assets/photos/pkg-2-panel-cielito-lindo.webp" alt="Cielito Lindo 2 panel balloon backdrop" width="1200" height="960" loading="lazy" decoding="async"></div>
+            <div class="pkg__body"><h3>2 Panel Backdrop</h3><p class="pkg__price"><span>Starting at</span> $500 &amp; up</p></div>
+          </article>
+        </div>
       </div>
       <p class="note">Starting prices. Final pricing depends on your event details, design, customizations and location.</p>
       <p class="note note--fee">Delivery &amp; Pickup Fee Not Included</p>
@@ -232,6 +243,11 @@
   <button type="button" class="lb__nav lb__prev" aria-label="Previous photo">&#8592;</button>
   <figure class="lb__fig"></figure>
   <button type="button" class="lb__nav lb__next" aria-label="Next photo">&#8594;</button>
+</div>
+<div class="zm" id="zoom" role="dialog" aria-modal="true" aria-label="3 panel backdrop photo, zoomed" hidden>
+  <button type="button" class="lb__close zm__close" aria-label="Close zoomed photo">Close</button>
+  <div class="zm__stage"><img src="assets/photos/pkg-3-panel-atreus-dino.webp" alt="Dino first birthday 3 panel balloon backdrop" width="1200" height="960" decoding="async"></div>
+  <p class="zm__hint">Tap the photo to zoom in or out. Drag to look around.</p>
 </div>
 <script src="script.js"></script>
 </body>
