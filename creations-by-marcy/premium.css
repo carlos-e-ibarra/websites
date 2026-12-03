@@ -1,0 +1,73 @@
+/* Premium layer: same brand (logo, Playfair + DM Sans, pink), used with restraint.
+   Loaded after styles.css. Color tokens stay swappable for the purple palette. */
+:root{
+  --ivory:#FBF8F5;            /* warmer, quieter page */
+  --blush:#FFFFFF;            /* "tint" bands become plain white */
+  --line:#E7DED8;             /* one neutral hairline color */
+  --soft:var(--line);         /* old pink hairlines/placeholders turn neutral */
+  --r-sm:2px; --r-md:2px; --r-full:2px;
+}
+
+/* 1. Color restraint: ink does the work, pink is a small accent */
+.btn--accent,.btn--ink{background:var(--ink);color:var(--white)}
+.btn--accent:hover,.btn--ink:hover{background:var(--rose);color:var(--white)}
+.section h2 em,.book__title em,.pkg__price,.addons__fig,.calc output{color:var(--ink)}
+.section h2 em,.book__title em{font-style:italic}
+.star__tag{background:transparent;color:var(--ink);border:1px solid var(--ink);min-height:28px;padding:0 12px;font-size:11px}
+.tlink{text-decoration-color:var(--rose);text-decoration-thickness:1px}
+.pol li::before{height:1px;width:40px;background:var(--rose)}
+.pol li+li{border-left-color:var(--line)!important}
+.section--tint{background:var(--white)}
+.nav.is-scrolled,.js .nav.is-scrolled,.js .nav.is-open{border-bottom-color:var(--line)}
+
+/* 2. Calmer shapes: no drop shadows, crisp corners, hairlines */
+.hero__arch,.pkg .arch,.star__photo,.gal__btn,.calc{box-shadow:none!important}
+.calc{border-color:var(--line);background:var(--white)}
+.calc__pill{border-radius:2px}
+.pkg .arch,.gal__btn{border-radius:0}
+.pkg .arch::after,.gal__btn::after{display:none}
+.gal__btn{background:#EFE9E4}
+.car__btn{border-radius:0;border-color:var(--ink)}
+.lb__close,.lb__nav{border-radius:0}
+
+/* 3. Type: smaller, airier headings; tracked-out labels with a hairline */
+.eyebrow{font-size:11px;letter-spacing:.32em;color:var(--muted);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--rose);flex:none}
+.policies .eyebrow,.book .eyebrow{justify-content:center}
+.hero__title{font-size:44px;line-height:1.06;letter-spacing:-.015em}
+h2{font-size:30px;letter-spacing:-.01em}
+.btn{letter-spacing:.18em;font-size:12px}
+.hero__ctas > .btn,.book__ctas > .btn,.pkg--star .btn{font-size:12px;min-height:52px}
+.pkg h3,.calc h3{font-size:24px}
+.pkg__price{font-size:26px}
+.pkg__price span,.calc label,.calc__est{letter-spacing:.28em;font-size:11px}
+
+/* 4. Quieter motion: no bobbing balloons, slow ticker on a hairline band */
+.balloons{display:none}
+.ticker{background:transparent;border-block:1px solid var(--line);padding:16px 0}
+.ticker__track{animation-duration:90s}
+.ticker__list li{font-size:18px;color:var(--muted)}
+.ticker__list li::after{width:4px;height:4px;margin-left:44px}
+.gal__btn:hover,.pkg:hover .arch{transform:none}
+
+/* 5. Booking band: one deep, confident moment instead of pink */
+.book{background:var(--ink);color:var(--ivory)}
+.book .eyebrow{color:rgba(255,251,247,.7)}
+.book__title em{color:var(--soft-accent,#F4A6C6)}
+.book .btn--accent,.book .btn--ink{background:var(--ivory);color:var(--ink)}
+.book .btn--accent:hover,.book .btn--ink:hover{background:var(--rose);color:var(--white)}
+.book .tlink{color:var(--ivory)}
+.foot{border-top:0}
+
+@media (min-width:900px){
+  :root{--section:128px}
+  .hero__grid{grid-template-columns:1fr 1fr;gap:88px}
+  .hero__arch{max-width:540px}
+  .hero__title{font-size:clamp(56px,5.2vw,76px);line-height:1.02}
+  h2{font-size:44px}
+  .book__title{font-size:52px}
+  .pkg--star h3{font-size:40px}
+  .pkg--star .pkg__price{font-size:36px}
+  .addons__fig,.addons__price::before{font-size:24px}
+  .pol p{font-size:26px}
+}
