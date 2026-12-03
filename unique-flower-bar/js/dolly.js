@@ -28,11 +28,12 @@
     var vw = stage.clientWidth;
     vh = stage.clientHeight;
     small = vw < 700;
-    W = small ? Math.min(vw * 0.86, 380) : Math.min(vw * 0.36, 540);
+    /* big photos: sized from the stage, with a flatter perspective so cards stay large while they approach */
+    W = small ? Math.min(vw * 1.02, vh * 0.62) : Math.min(vw * 0.52, vh * 0.8, 880);
     D = small ? 620 : 900;                     /* depth between photos */
-    X = small ? vw * 0.05 : vw * 0.17;         /* sideways offset */
+    X = small ? vw * 0.04 : vw * 0.13;         /* sideways offset */
     Y = vh * 0.32;
-    total = (n + 0.95) * D;                    /* camera travel, ending just before the CTA */
+    total = (n + 1.25) * D;                    /* camera travel, ending right at the CTA card so it renders crisp at full size */
     box.style.setProperty('--card-w', W + 'px');
     box.style.height = (small ? n * 24 + 90 : n * 28 + 100) + 'vh';
     cards.forEach(function (c, i) {
@@ -55,7 +56,7 @@
     var p = progress();
     var cam = p * total;
     /* dolly zoom: perspective tightens slightly as the camera pushes in */
-    var persp = (small ? 900 : 1200) + p * (small ? 300 : 500);
+    var persp = (small ? 1600 : 2800) + p * (small ? 250 : 500);
     stage.style.perspective = persp.toFixed(0) + 'px';
     world.style.transform = 'translate3d(0,0,' + cam.toFixed(1) + 'px)';
     var best = 1e9, bi = 0;
