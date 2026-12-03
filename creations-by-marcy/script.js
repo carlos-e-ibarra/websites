@@ -235,3 +235,89 @@ document.documentElement.classList.add("js");
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   els.forEach(function (e) { io.observe(e); });
 })();
+
+// spotlight package: hover to magnify (mouse), click or tap to open a zoom viewer
+(function () {
+  var btn = document.getElementById('star-photo');
+  var zm = document.getElementById('zoom');
+  if (!btn || !zm) return;
+  var pic = btn.querySelector('img');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  function magnify(e) {
+    if (e.pointerType !== 'mouse' || !fine.matches || reduce.matches) return;
+    var r = btn.getBoundingClientRect();
+    pic.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%';
+    btn.classList.add('is-hover');
+  }
+  btn.addEventListener('pointermove', magnify);
+  btn.addEventListener('pointerenter', magnify);
+  btn.addEventListener('pointerleave', function () { btn.classList.remove('is-hover'); });
+
+  var stage = zm.querySelector('.zm__stage'), img = stage.querySelector('img');
+  var close = zm.querySelector('.zm__close');
+  var zoomed = false, drag = null, moved = false;
+
+  function setZoom(on, fx, fy) {
+    if (on) {
+      var fit = img.getBoundingClientRect();
+      var w = Math.max(fit.width * 2, Math.min(img.naturalWidth || 2400, fit.width * 3));
+      var h = w * (img.naturalHeight || 1800) / (img.naturalWidth || 2400);
+      zm.classList.add('is-zoomed');
+      img.style.width = w + 'px';
+      img.style.height = h + 'px';
+      stage.scrollLeft = fx * w - stage.clientWidth / 2;
+      stage.scrollTop = fy * h - stage.clientHeight / 2;
+    } else {
+      zm.classList.remove('is-zoomed');
+      img.style.width = img.style.height = '';
+    }
+    zoomed = on;
+  }
+  function open() {
+    btn.classList.remove('is-hover');
+    if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
+    zm.hidden = false;
+    document.body.style.overflow = 'hidden';
+    close.focus();
+  }
+  function shut() {
+    setZoom(false);
+    zm.hidden = true;
+    document.body.style.overflow = '';
+    btn.focus();
+  }
+  btn.addEventListener('click', open);
+  close.addEventListener('click', shut);
+  img.addEventListener('click', function (e) {
+    if (moved) return;
+    var r = img.getBoundingClientRect();
+    setZoom(!zoomed, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+  });
+  stage.addEventListener('click', function (e) { if (e.target === stage && !zoomed && !moved) shut(); });
+  // mouse drag to look around (touch scrolls natively)
+  stage.addEventListener('pointerdown', function (e) {
+    moved = false;
+    if (!zoomed || e.pointerType !== 'mouse') return;
+    drag = { x: e.clientX, y: e.clientY, l: stage.scrollLeft, t: stage.scrollTop };
+    e.preventDefault();
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 5) { moved = true; zm.classList.add('is-drag'); }
+    stage.scrollLeft = drag.l - dx;
+    stage.scrollTop = drag.t - dy;
+  });
+  window.addEventListener('pointerup', function () {
+    drag = null;
+    zm.classList.remove('is-drag');
+    setTimeout(function () { moved = false; }, 0);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (zm.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); shut(); }
+    else if (e.key === 'Tab') { e.preventDefault(); close.focus(); }
+  });
+})();
