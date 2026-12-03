@@ -126,24 +126,26 @@
       <p data-reveal class="eyebrow">Finishing touches</p>
       <h2 data-reveal id="addons-h">Add-ons &amp; <em>extras</em></h2>
       <ul class="addons" data-reveal>
-        <li><span class="addons__name">Marquee Numbers</span><span class="addons__price">$55 each</span></li>
-        <li><span class="addons__name">Character Cutouts</span><span class="addons__price">Rental, size varies</span></li>
-        <li><span class="addons__name">Chair w/ Rug <small>(rug optional)</small></span><span class="addons__price">$45</span></li>
-        <li><span class="addons__name">Cake Stands</span><span class="addons__price">$20 each</span></li>
-        <li><span class="addons__name">Shimmer Walls</span><span class="addons__price">$550 &amp; up</span></li>
-        <li><span class="addons__name">Balloon Arches</span><span class="addons__price">$485 &amp; up</span></li>
-        <li><span class="addons__name">Theme Balloon Bouquets</span><span class="addons__price">Starting at $125 &amp; up</span></li>
-        <li><span class="addons__name">Easel w/ balloons &amp; custom sign</span><span class="addons__price">$150 &amp; up</span></li>
+        <li><span class="addons__name">Marquee Numbers</span><span class="addons__price"><span class="addons__fig">$55</span> <span class="addons__q">each</span></span></li>
+        <li><span class="addons__name">Character Cutouts</span><span class="addons__price"><span class="addons__q">Rental, size varies</span></span></li>
+        <li><span class="addons__name">Chair w/ Rug <small>(rug optional)</small></span><span class="addons__price"><span class="addons__fig">$45</span></span></li>
+        <li><span class="addons__name">Cake Stands</span><span class="addons__price"><span class="addons__fig">$20</span> <span class="addons__q">each</span></span></li>
+        <li><span class="addons__name">Shimmer Walls</span><span class="addons__price"><span class="addons__fig">$550</span> <span class="addons__q">&amp; up</span></span></li>
+        <li><span class="addons__name">Balloon Arches</span><span class="addons__price"><span class="addons__fig">$485</span> <span class="addons__q">&amp; up</span></span></li>
+        <li><span class="addons__name">Theme Balloon Bouquets</span><span class="addons__price"><span class="addons__q">Starting at</span> <span class="addons__fig">$125</span> <span class="addons__q">&amp; up</span></span></li>
+        <li><span class="addons__name">Easel w/ balloons &amp; custom sign</span><span class="addons__price"><span class="addons__fig">$150</span> <span class="addons__q">&amp; up</span></span></li>
       </ul>
       <p class="note note--fee">Delivery &amp; Pickup Fee Not Included</p>
       <form class="calc" onsubmit="return false">
         <h3>Grab &amp; Go Garlands</h3>
         <div class="calc__row">
-          <label for="garland-ft">Garland length (feet)</label>
-          <input id="garland-ft" type="number" inputmode="numeric" min="1" max="200" step="1" value="6">
-          <output for="garland-ft" id="garland-total" aria-live="polite">$132</output>
+          <div class="calc__field">
+            <label for="garland-ft">Garland length (feet)</label>
+            <div class="calc__eq"><div class="calc__pill"><input id="garland-ft" type="number" inputmode="numeric" min="1" max="200" step="1" value="6"><span class="calc__unit" aria-hidden="true">ft</span></div><span class="calc__x" aria-hidden="true">&times; $22 per ft</span></div>
+          </div>
+          <div class="calc__result"><span class="calc__est">Estimate</span><output for="garland-ft" id="garland-total" aria-live="polite">$132</output></div>
         </div>
-        <p class="calc__note"><strong class="calc__rate">$22 per ft</strong>, based on colors (ex: 6 ft = $132). Enter a length for an estimate.</p>
+        <p class="calc__note"><strong class="calc__rate">$22 per ft</strong>, based on colors <span class="calc__ex">(ex: 6 ft = $132)</span>. Enter a length for an estimate.</p>
       </form>
     </div>
   </section>
@@ -185,7 +187,7 @@
       <p data-reveal class="eyebrow">Policies</p>
       <h2 data-reveal id="policies-h">Good to <em>know</em></h2>
       <ul class="pol" data-reveal>
-        <li><h3>Deposit</h3><p>A non-refundable deposit is required to book your date.</p></li>
+        <li><h3>Non-refundable deposit</h3><p>A non-refundable deposit is required to book your date.</p></li>
         <li><h3>Delivery &amp; pickup</h3><p>Delivery and pickup are extra, based on your event location.</p></li>
       </ul>
     </div>
