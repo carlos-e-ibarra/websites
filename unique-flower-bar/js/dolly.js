@@ -28,9 +28,9 @@
     var vw = stage.clientWidth;
     vh = stage.clientHeight;
     small = vw < 700;
-    W = small ? Math.min(vw * 0.56, 260) : Math.min(vw * 0.2, 320);
-    D = small ? 520 : 760;                     /* depth between photos */
-    X = small ? vw * 0.2 : vw * 0.24;          /* sideways offset */
+    W = small ? Math.min(vw * 0.86, 380) : Math.min(vw * 0.36, 540);
+    D = small ? 620 : 900;                     /* depth between photos */
+    X = small ? vw * 0.05 : vw * 0.17;         /* sideways offset */
     Y = vh * 0.32;
     total = (n + 0.95) * D;                    /* camera travel, ending just before the CTA */
     box.style.setProperty('--card-w', W + 'px');
@@ -55,7 +55,7 @@
     var p = progress();
     var cam = p * total;
     /* dolly zoom: perspective tightens slightly as the camera pushes in */
-    var persp = (small ? 700 : 900) + p * (small ? 300 : 500);
+    var persp = (small ? 900 : 1200) + p * (small ? 300 : 500);
     stage.style.perspective = persp.toFixed(0) + 'px';
     world.style.transform = 'translate3d(0,0,' + cam.toFixed(1) + 'px)';
     var best = 1e9, bi = 0;
@@ -65,7 +65,7 @@
       var o;
       if (rel > 120) o = 0;                     /* already flown past */
       else if (rel > -160) o = Math.max(0, (120 - rel) / 280);
-      else o = Math.max(0, Math.min(1, 1 - (-rel - D * 2.2) / (D * 1.6)));
+      else o = small ? Math.max(0, Math.min(1, 1 - (-rel - D * 0.75) / (D * 0.5))) : Math.max(0, Math.min(1, 1 - (-rel - D * 1.1) / (D * 0.8)));
       c.style.opacity = o.toFixed(3);
       c.style.visibility = o < 0.02 ? 'hidden' : '';
       var d = Math.abs(rel + D * 0.55);         /* the card about to pass reads as "current" */
