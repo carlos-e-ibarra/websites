@@ -9,7 +9,7 @@ const SITE = process.env.SITE || path.join(__dirname, '..');
 const OUT = path.join(__dirname, 'renders');
 
 // ===== CONFIG: fill from brief.md and checklist.md =====
-const PALETTE = ['#1C0F16', '#FFFFFF', '#FFFBF7', '#FFF4F8', '#FDE4EF', '#D6336C', '#F4A6C6', '#6E4A5C']; // checklist v2 rule 1
+const PALETTE = ['#1E1030', '#FFFFFF', '#FDFAFF', '#F6EEFB', '#EBDDF8', '#8E3FC4', '#D4B8EE', '#5D4A72', '#D6336C', '#F4A6C6', '#FBC4DA', '#3B1A5C', '#5B2A8A', '#F1E4FB']; // Twilight palette (2026-12-03); was the v2 pink palette
 const FONTS = ['Playfair Display', 'DM Sans'];     // checklist v2 rule 2 (wordmark is an image)
 const RADII = [0, 8, 16];                          // checklist v2 rule 3; arches pass as "fully round"
 const ALLOWED_PRICES = [350, 500, 625, 55, 45, 20, 550, 485, 125, 150, 22, 132]; // brief.md facts only
