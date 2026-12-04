@@ -321,3 +321,19 @@ document.documentElement.classList.add("js");
     else if (e.key === 'Tab') { e.preventDefault(); close.focus(); }
   });
 })();
+
+// Meet Marcy clip: play muted only while on screen; reduced motion keeps the poster with controls
+(function () {
+  var v = document.querySelector('.meet__video');
+  if (!v) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches || !('IntersectionObserver' in window)) return;
+  v.removeAttribute('controls');
+  v.muted = true;
+  new IntersectionObserver(function (ents) {
+    ents.forEach(function (en) {
+      if (en.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () { v.setAttribute('controls', ''); }); }
+      else v.pause();
+    });
+  }, { threshold: 0.25 }).observe(v);
+})();
