@@ -23,8 +23,8 @@ const BY_ISSUE = {
               'Marquee Numbers', '$55', 'Character Cutouts', 'size varies', 'Chair w/ Rug', '$45', 'Cake Stands', '$20',
               'Shimmer Walls', '$550 & up', 'Balloon Arches', '$485 & up', 'Balloon Bouquets', '$125 & up',
               'Easel', '$150 & up', 'Grab & Go Garlands', '$22', '6 ft = $132', 'Delivery & Pickup Fee Not Included'], hrefs: [] },
-  3: { text: ['non-refundable deposit', '@creationsbymarcy', '@balloonsbymarcy', 'Marcelle Ulloa', '(619) 450-9397', 'Creatormarcy@gmail.com'],
-       hrefs: ['https://instagram.com/balloonsbymarcy'], minImages: 17 },
+  3: { text: ['non-refundable deposit', '@creationsbymarcy', 'Marcelle Ulloa', '(619) 450-9397', 'Creatormarcy@gmail.com'],
+       hrefs: ['https://www.instagram.com/creationsbymarcy/'], minImages: 17 },
   4: { text: [], hrefs: [], head: true },
 };
 // Section spacing minimums (px): mobile < 500px wide, desktop otherwise. JSON-LD check expects LocalBusiness + a phone; edit below if not.

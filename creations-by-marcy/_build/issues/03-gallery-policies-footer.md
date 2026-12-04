@@ -6,7 +6,7 @@ status: done
 Fill `#gallery`, add a "Good to know" policies block and the footer. Touch only those parts of index.html / styles.css / script.js.
 - Gallery: all 17 photos in `assets/photos/` (lazy-loaded, descriptive alt text from the filename theme). Shared aspect ratio grid; tap opens an accessible lightbox (Esc closes, arrows navigate, focus trapped).
 - Policies: non-refundable deposit required; delivery & pickup extra based on location.
-- Footer: small logo, @creationsbymarcy and @balloonsbymarcy links (instagram.com URLs), "Facebook: Marcelle Ulloa" as plain text, phone, email, service area, © year.
+- Footer: small logo, @creationsbymarcy link (instagram.com URLs), "Facebook: Marcelle Ulloa" as plain text, phone, email, service area, © year.
 
 ## Acceptance
 - Brief: the gallery makes the work the hero of the page; policies are clear and not alarming.

@@ -16,7 +16,7 @@
       { sel: "#gallery .gal li", min: 17 },
       { sel: "a[href='https://ig.me/m/creationsbymarcy']", min: 2 },
       { sel: "a[href='sms:+16194509397']" }, { sel: "a[href='tel:+16194509397']" }, { sel: "a[href='mailto:Creatormarcy@gmail.com']" },
-      { sel: "a[href='https://instagram.com/balloonsbymarcy']" },
+      { sel: "a[href='https://www.instagram.com/creationsbymarcy/']" },
       // 07
       { sel: ".hero .arch img" }, { sel: ".hero h1 em, .hero h1 i" },
       { sel: ".ticker" },

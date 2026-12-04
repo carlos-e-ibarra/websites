@@ -37,7 +37,7 @@ Some gallery photos show cartoon or movie characters (Disney, the Grinch and sim
 ## Contact facts used on the site
 
 - Instagram DM (main way to book): https://ig.me/m/creationsbymarcy
-- Instagram: @creationsbymarcy and @balloonsbymarcy
+- Instagram: @creationsbymarcy (her only Instagram; @balloonsbymarcy is not hers)
 - Facebook: Marcelle Ulloa
 - Phone / text: (619) 450-9397
 - Email: Creatormarcy@gmail.com

@@ -18,7 +18,7 @@ Owner wants the site to "look like they paid premium to build it". Refs: Air & G
 - Services: balloon arches, garlands, custom backdrops, lettering. Events: birthdays, baby showers, graduations, school events.
 - Area: San Diego, Oceanside & Vista.
 - Book: Instagram DM to @creationsbymarcy → `https://ig.me/m/creationsbymarcy` (PRIMARY CTA). Ask for event date, location and theme.
-- Also: @balloonsbymarcy (`https://instagram.com/balloonsbymarcy`), Facebook: Marcelle Ulloa (plain text, no URL known),
+- Also: Facebook: Marcelle Ulloa (plain text, no URL known),
   phone (619) 450-9397 → `sms:+16194509397` / `tel:+16194509397`, email `mailto:Creatormarcy@gmail.com`.
 - Packages: 1 Panel Backdrop "Starting at $350 & up" · 2 Panel Backdrop "Starting at $500 & up" · 3 Panel Backdrop "Starting at $625 & up".
   Note: "Starting prices. Final pricing depends on your event details, design, customizations and location."
