@@ -298,3 +298,31 @@ picture{display:contents}
 .book .btn--accent{background:var(--white);color:#3B1A5C}
 .book .btn--accent:hover{background:var(--pink-pale);color:#3B1A5C}
 .book :focus-visible{outline-color:var(--white)}
+
+/* Twilight, carried through: one quiet signature repeated in every section */
+.eyebrow{display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";flex:none;width:28px;height:2px;border-radius:2px;background:var(--twilight)}
+.policies .eyebrow,.book .eyebrow{justify-content:center}
+.book .eyebrow::before{background:var(--pink-pale)}
+.lede{margin:-8px 0 0;max-width:46ch;font-size:17px;color:var(--muted)}
+.policies .lede{margin-inline:auto}
+.hero__area{margin:10px 0 0;font-size:13px;letter-spacing:.08em;color:var(--muted)}
+.pkg__line{margin:-2px 0 2px;color:var(--muted);font-size:15px}
+.star__tag{background-color:#6E33A3;background-image:var(--twilight)}
+.pol li::before{background:var(--twilight)}
+.calc{border-top:0;background-image:linear-gradient(var(--white),var(--white)),var(--twilight);background-origin:border-box;background-clip:padding-box,border-box;border:1px solid transparent;border-top-width:3px}
+.book__sub{margin:-16px auto 36px;max-width:40ch;font-size:17px;color:#F1E4FB}
+.foot{border-top:0;position:relative}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--twilight)}
+.foot__tag{color:var(--rose)}
+.hero__title{font-size:42px;line-height:1.04}
+.hero__ctas > .btn{white-space:nowrap}
+#gallery .lede{margin-bottom:36px}
+@media (min-width:900px){
+  .lede{font-size:18px}
+  .hero__title{font-size:clamp(56px,5vw,76px);line-height:1.02}
+  .hero__ctas{flex-wrap:wrap;row-gap:4px}
+  .hero__area{flex-basis:100%;margin-top:8px}
+  #gallery .lede{margin-bottom:48px}
+  .book__sub{font-size:19px;margin-top:-20px;margin-bottom:44px}
+}
