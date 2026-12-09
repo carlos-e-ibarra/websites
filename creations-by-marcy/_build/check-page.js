@@ -5,7 +5,7 @@
     mustContain: ["Creations By Marcy", "Balloon backdrops for all your event needs", "San Diego, Oceanside & Vista",
       "Starting at", "$350 & up", "$500 & up", "$625 & up",
       "Starting prices. Final pricing depends on your event details, design, customizations and location.",
-      "$55", "$20", "$425 & up", "$485 & up", "$125 & up", "$150 & up", "$22", "6 ft = $132",
+      "$55", "$20", "$425 & up", "$450 & up", "$125 & up", "$150 & up", "$22", "6 ft = $132",
       "Delivery & Pickup Fee Not Included", "(619) 450-9397", "Creatormarcy@gmail.com", "Marcelle Ulloa"],
     mustNotContain: ["testimonial", "Testimonial", "years of experience", "5 stars", "100%", "Lorem"],
     fonts: ["Playfair Display", "DM Sans"],

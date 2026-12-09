@@ -12,7 +12,7 @@ const OUT = path.join(__dirname, 'renders');
 const PALETTE = ['#1E1030', '#FFFFFF', '#FDFAFF', '#F6EEFB', '#EBDDF8', '#8E3FC4', '#D4B8EE', '#5D4A72', '#D6336C', '#F4A6C6', '#FBC4DA', '#3B1A5C', '#5B2A8A', '#F1E4FB']; // Twilight palette (2026-12-03); was the v2 pink palette
 const FONTS = ['Playfair Display', 'DM Sans'];     // checklist v2 rule 2 (wordmark is an image)
 const RADII = [0, 8, 16];                          // checklist v2 rule 3; arches pass as "fully round"
-const ALLOWED_PRICES = [350, 500, 625, 55, 20, 425, 485, 125, 150, 22, 132]; // brief.md facts only
+const ALLOWED_PRICES = [350, 500, 625, 55, 20, 425, 450, 125, 150, 22, 132]; // brief.md facts only
 
 // Protected content per issue. Checks accumulate: issue N also checks 1..N-1. All verbatim from brief.md.
 const BY_ISSUE = {
@@ -21,7 +21,7 @@ const BY_ISSUE = {
   2: { text: ['1 Panel Backdrop', '2 Panel Backdrop', '3 Panel Backdrop', 'Starting at', '$350 & up', '$500 & up', '$625 & up',
               'Starting prices. Final pricing depends on your event details, design, customizations and location.',
               'Marquee Numbers', '$55', 'Character Cutouts', 'size varies', 'Chair w/ Rug', '$55', 'Cake Stands', '$20',
-              'Shimmer Walls', '$425 & up', 'Balloon Arches', '$485 & up', 'Balloon Bouquets', '$125 & up',
+              'Shimmer Walls', '$425 & up', 'Balloon Arches', '$450 & up', 'Balloon Bouquets', '$125 & up',
               'Easel', '$150 & up', 'Grab & Go Garlands', '$22', '6 ft = $132', 'Delivery & Pickup Fee Not Included'], hrefs: [] },
   3: { text: ['non-refundable deposit', '@creationsbymarcy', 'Marcelle Ulloa', '(619) 450-9397', 'Creatormarcy@gmail.com'],
        hrefs: ['https://www.instagram.com/creationsbymarcy/'], minImages: 17 },
