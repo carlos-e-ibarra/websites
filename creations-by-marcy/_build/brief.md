@@ -22,8 +22,8 @@ Owner wants the site to "look like they paid premium to build it". Refs: Air & G
   phone (619) 450-9397 → `sms:+16194509397` / `tel:+16194509397`, email `mailto:Creatormarcy@gmail.com`.
 - Packages: 1 Panel Backdrop "Starting at $350 & up" · 2 Panel Backdrop "Starting at $500 & up" · 3 Panel Backdrop "Starting at $625 & up".
   Note: "Starting prices. Final pricing depends on your event details, design, customizations and location."
-- Add-ons (Marcy's wording): Marquee Numbers $55 each · Character Cutouts, rental, size varies · Chair w/ Rug (rug optional) $45 ·
-  Cake Stands $20 each · Shimmer Walls $550 & up · Balloon Arches $485 & up · Theme Balloon Bouquets starting at $125 & up ·
+- Add-ons (Marcy's wording): Marquee Numbers $55 each · Character Cutouts, rental, size varies · Chair w/ Rug (rug optional) $55 ·
+  Cake Stands $20 each · Shimmer Walls $425 & up · Balloon Arches $485 & up · Theme Balloon Bouquets starting at $125 & up ·
   Easel w/ balloons & custom sign $150 & up · Grab & Go Garlands $22 per ft, based on colors (ex: 6 ft = $132).
 - Near the prices, show the notice: "Delivery & Pickup Fee Not Included".
 - Policies: non-refundable deposit required to book. Delivery & pickup are extra, based on event location.
